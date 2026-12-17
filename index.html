@@ -363,7 +363,7 @@ function roll(expr,label,opts={}){
  show(label,tot,txt);return tot}
 function show(label,tot,txt){
  const t=new Date(),hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
- S.log.unshift({l:label,t:tot,x:txt,h:hh});S.log=S.log.slice(0,40);save();
+ try{S.log=[{l:label,t:tot,x:txt,h:hh},...(S.log||[])].slice(0,40);save()}catch(e){}
  const r=$('roll');r.innerHTML=`<span>${esc(label)}</span><b>${tot}</b><span class="small" style="color:#cbbfb2">${esc(txt)}</span>`;r.style.display='block';
  clearTimeout(r._t);r._t=setTimeout(()=>r.style.display='none',5000);renderLog();try{window.__onRoll&&window.__onRoll(label,tot,txt)}catch(e){}}
 const M={adv:false,dis:false,ex:false};let lastCrit=false;
