@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orion Argyros föyü</title>
+<meta name="claude:search" content="Etkileşimli bir D&amp;D 5e karakter föyü: can, geçici can, exploit zarları, Inspiring Word ve dinlenme takibi, tek tıkla zar atma, beceri ve kurtarma atışları, Tactical Exploit kataloğu, envanter ve karakter geçmişi. Kırmızı figürlü Yunan çömleği renklerinde, toprak kırmızısı ve siyah. Masada kullanılan dijital karakter kağıdı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ef,#141210);--panel:light-dark(#ffffff,#1f1b18);--ink:light-dark(#1b1916,#efe9e1);--mute:light-dark(#6b645b,#a99f93);
+--terra:#b4532a;--terra2:light-dark(#8e3c1b,#d8774a);--line:light-dark(#e2dbd1,#3a332d);--sea:light-dark(#1f6f7a,#5fb3be);--bad:light-dark(#a3261c,#ff7a6b);--good:light-dark(#2d6a3e,#7ccf8f);
+--black:#1b1916}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:18px;margin-bottom:6px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 14px}
+button:hover{border-color:var(--terra)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+input,select,textarea{font-size:16px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 10px;min-height:44px}
+.band{padding:clamp(22px,4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* hero */
+header{background:var(--terra);color:#fff8f0;position:relative}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+header h1{font-size:clamp(34px,5vw,52px)}
+header .sub{font-size:18px;margin-top:10px;opacity:.95}
+header .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+header .tags span{background:rgba(0,0,0,.22);border-radius:99px;padding:3px 12px;font-size:14px}
+.meander{display:block;width:100%;height:18px;background:var(--black)}
+.vitals{background:var(--black);color:#f3ece4;border-radius:18px;padding:18px;display:grid;gap:14px}
+.vrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#2a2521;border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font:700 30px/1.1 Cinzel,serif}
+.stat span{font-size:13px;color:#cbbfb2}
+.hpbar{height:14px;border-radius:99px;background:#3a332d;overflow:hidden;display:flex}
+.hpbar i{display:block;background:#d8774a;transition:width .2s}
+.hpbar i.t{background:#5fb3be}
+.hpnum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hpnum b{font:700 44px/1 Cinzel,serif}
+.hpctl{display:flex;gap:8px;flex-wrap:wrap}
+.hpctl input{width:90px;background:#2a2521;border-color:#4a4038;color:#fff}
+.hpctl button{background:#2a2521;border-color:#4a4038;color:#f3ece4}
+.hpctl button.dmg{background:#8e3c1b;border-color:#8e3c1b}
+.hpctl button.heal{background:#245b42;border-color:#245b42}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px max(4vw,16px)}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--terra);color:#fff}
+section[data-view]{display:none}section[data-view].on{display:block}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pip{width:44px;height:44px;border-radius:50%;border:2px solid var(--terra);background:var(--terra);color:#fff;font-weight:700;padding:0;font-size:13px}
+.pip.used{background:transparent;color:var(--mute);border-style:dashed}
+.res{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-terra{background:var(--terra);color:#fff;border-color:var(--terra)}
+.atk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.atk:first-of-type{border-top:0}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:14px;margin:2px 4px 2px 0}
+.chip.on{background:var(--sea);border-color:var(--sea);color:#fff}
+button.chip{min-height:40px}
+/* log */
+#roll{position:fixed;right:16px;bottom:16px;z-index:9;background:var(--black);color:#fff;border-radius:14px;padding:12px 16px;max-width:min(360px,calc(100vw - 32px));box-shadow:0 8px 24px rgba(0,0,0,.3);display:none}
+#roll b{font:700 34px/1 Cinzel,serif;color:#f0a072;display:block}
+.log{max-height:260px;overflow:auto;font-size:14px}
+.log div{padding:4px 0;border-bottom:1px solid var(--line)}
+/* abilities */
+.abil{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.abil{grid-template-columns:repeat(3,minmax(0,1fr))}header .wrap{grid-template-columns:minmax(0,1fr)}}
+.ab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.ab .m{font:700 30px/1.1 Cinzel,serif;color:var(--terra2)}
+.ab button{width:100%;margin-top:6px;min-height:40px;font-size:14px}
+table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+.scroll{overflow-x:auto}
+td.num{font-weight:700;white-space:nowrap}
+.rb{min-height:36px;padding:0 10px;font-size:14px}
+/* exploits */
+.ex{border-top:1px solid var(--line);padding:12px 0}
+.ex summary{cursor:pointer;display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px;list-style:none}
+.ex summary::-webkit-details-marker{display:none}
+.ex.lock{opacity:.55}
+.deg{font:700 13px/1 "Source Sans 3";background:var(--black);color:#fff;border-radius:6px;padding:4px 7px}
+.star{color:var(--terra2);font-weight:700}
+.flag{border-left:4px solid var(--terra);padding:8px 12px;margin:8px 0;background:var(--panel);border-radius:0 10px 10px 0}
+.tut{font-weight:700}
+.tut.Helpful{color:var(--good)}.tut.Friendly{color:var(--sea)}.tut.Unfriendly,.tut.Hostile{color:var(--bad)}
+footer{background:var(--black);color:#cbbfb2}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>Orion Argyros</h1>
+   <div class="sub">Human (Variant) · Warlord 9 (Captain, Academy of Tactics) / Alternate Blood Hunter 1 · Seviye 10</div>
+   <div class="tags"><span>Takma ad: Lykandros</span><span>Noble · CN</span><span>25 yaş · 9 Ocak, Oğlak</span><span>Werecat (likantrop)</span><span>Theros · Tethys</span></div>
+  </div>
+  <div class="vitals" aria-label="Can ve savunma">
+   <div class="hpnum"><div><span class="mute small" style="color:#cbbfb2">Can</span><br><b id="hpNow">86</b><span style="color:#cbbfb2"> / <span id="hpMax">86</span></span> <span id="hpTemp" style="color:#5fb3be"></span></div>
+    <div class="hpctl"><input id="hpAmt" type="number" inputmode="numeric" min="0" placeholder="Miktar" aria-label="Miktar"><button class="dmg" data-act="dmg">Hasar</button><button class="heal" data-act="heal">İyileş</button><button data-act="temp">Geçici</button></div></div>
+   <div class="hpbar" aria-hidden="true"><i id="hpBar"></i><i class="t" id="tpBar"></i></div>
+   <div class="vrow">
+    <div class="stat"><b id="acV">20</b><span>AC</span></div>
+    <div class="stat"><b id="exV">5</b><span>Exploit zarı (d8)</span></div>
+    <div class="stat"><b>16</b><span>Exploit DC</span></div>
+   </div>
+   <div class="vrow">
+    <div class="stat"><b>+1</b><span>İnisiyatif</span></div>
+    <div class="stat"><b>30</b><span>Hız (ft)</span></div>
+    <div class="stat"><b>+4</b><span>Yetkinlik</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+<svg class="meander" viewBox="0 0 400 18" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="mk" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M2 16V2h16v10h-8V7h4" fill="none" stroke="#b4532a" stroke-width="2"/></pattern></defs><rect width="400" height="18" fill="url(#mk)"/></svg>
+<nav aria-label="Bölümler"><div class="wrap">
+ <span class="row" style="flex:none;margin-right:8px" id="modeBar"><button class="chip" data-mode="adv" id="mAdv" aria-pressed="false">Avantaj</button><button class="chip" data-mode="dis" id="mDis" aria-pressed="false">Dezavantaj</button><button class="chip" data-mode="ex" id="mEx" aria-pressed="false">+ exploit zarı</button></span>
+ <a href="#masa">Masa</a><a href="#beceriler">Beceriler</a><a href="#exploitler">Exploitler</a><a href="#ozellikler">Özellikler</a><a href="#envanter">Envanter</a><a href="#karakter">Karakter</a><a href="#baglantilar">Bağlantılar</a><a href="#kaynaklar">Kaynaklar</a>
+</div></nav>
+
+<main>
+<section data-view="masa" class="band"><div class="wrap grid g2">
+ <div class="grid">
+  <div class="card">
+   <div class="res"><h3>Exploit zarları · d8</h3><button class="rb" data-roll="1d8" data-label="Exploit zarı">At 1d8</button></div>
+   <div class="pips" id="pipEx"></div>
+   <div class="mute small">Bir pip'e dokun: harca ya da geri al. Kısa ya da uzun dinlenmede yenilenir.</div>
+  </div>
+  <div class="card">
+   <div class="res"><h3>Inspiring Word</h3><span class="mute small">bonus action · 30 ft · 1 HD + 4</span></div>
+   <div class="pips" id="pipIw"></div>
+   <div class="row small"><span class="mute">Kullan, hedefin Hit Die'ı:</span><button class="rb" data-iw="6">d6</button><button class="rb" data-iw="8">d8</button><button class="rb" data-iw="10">d10</button><button class="rb" data-iw="12">d12</button></div>
+   <div class="res"><h3>Rallying Cry</h3><span class="mute small">reaction · kurtarma tekrarı + 4</span></div>
+   <div class="pips" id="pipRc"></div>
+   <div class="row small"><button class="rb" data-act="rc">Kullan (hedef tekrar atar, +4)</button></div>
+  </div>
+  <div class="card">
+   <div class="res"><h3>Hit Dice</h3><span class="mute small">9d8 + 1d12 · CON +4</span></div>
+   <div class="pips" id="pipHd"></div>
+   <div class="row"><button class="rb" data-act="hd8">d8 harca ve iyileş</button><button class="rb" data-act="hd12">d12 harca ve iyileş</button></div>
+   <div class="mute small" style="margin-top:6px">Periapt of Wound Closure takılıyken Hit Die ile iyileşme iki katına çıkar; buton bunu hesaba katar.</div>
+  </div>
+  <div class="card">
+   <h3>Dinlenme</h3>
+   <div class="row"><button class="btn-terra" data-act="short">Kısa dinlenme</button><button class="btn-terra" data-act="long">Uzun dinlenme</button><button data-act="undo" id="undoB">Geri al</button></div>
+   <div class="mute small" style="margin-top:8px">Kısa: exploit zarları, Inspiring Word, Rallying Cry, dinlenme başına exploitler. Uzun: üstüne can, Hit Dice'ın yarısı, ölüm atışları, kask ve boru şafak yenilenmesi.</div>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card">
+   <div class="res"><h3>Aktif exploitler</h3><select id="loSel" aria-label="Loadout seç"></select></div>
+   <div id="active"></div>
+   <div class="mute small" style="margin-top:6px">Loadout'ları Exploitler sekmesinde düzenle.</div>
+  </div>
+  <div class="card">
+   <h3>Saldırılar</h3>
+   <div id="atks"></div>
+   <div class="mute small">Extra Attack: Attack action başına iki saldırı. Order exploitleri bir saldırının yerine geçer.</div>
+  </div>
+  <div class="card">
+   <h3>Durum</h3>
+   <div id="conds"></div>
+   <div class="res" style="margin-top:10px"><span>Ölüm atışları</span><span><span class="mute small">Başarı</span> <span id="dsS"></span> <span class="mute small">Başarısız</span> <span id="dsF"></span></span></div>
+   <div class="row" style="margin-top:6px"><button class="rb" data-act="death">Ölüm atışı at</button></div>
+  </div>
+  <div class="card">
+   <h3>Eşya yükleri</h3>
+   <div class="res"><span>Horn of Silent Alarm</span><span class="pips" id="pipHorn" style="margin:0"></span></div>
+   <div class="res"><span>Watchful Helm · See Invisibility</span><span class="pips" id="pipHelm" style="margin:0"></span></div>
+  </div>
+  <div class="card">
+   <div class="res"><h3>Zar geçmişi</h3><span class="row"><input id="freeDice" placeholder="2d6+3" aria-label="Serbest zar" style="width:120px"><button class="rb" data-act="free">At</button></span></div>
+   <div class="log" id="log"><div class="mute">Henüz zar atılmadı.</div></div>
+  </div>
+ </div>
+</div></section>
+
+<section data-view="beceriler" class="band"><div class="wrap">
+ <h2>Yetenekler ve kurtarma atışları</h2>
+ <div class="abil" id="abil"></div>
+ <p class="mute small">Kurtarma atışlarına Cloak of Protection'dan +1 dahil. Yetkin kurtarma: WIS, CHA. Avantaj, dezavantaj ve "+ exploit zarı" (Heroic Fortitude, Heroic Will, Tactical Skill) üst çubuktan seçilir ve tek atış için geçerlidir.</p>
+ <div class="grid g2" style="margin-top:18px">
+  <div class="card"><h3>Beceriler</h3><div class="scroll"><table><thead><tr><th>Beceri</th><th>Bonus</th><th></th></tr></thead><tbody id="skills"></tbody></table></div></div>
+  <div class="grid">
+   <div class="card"><h3>Pasif değerler</h3><table><tbody>
+    <tr><td>Pasif Perception</td><td class="num">16</td></tr><tr><td>Görmeye dayalı (Watchful Helm avantajı)</td><td class="num">21</td></tr><tr><td>Pasif Insight</td><td class="num">16</td></tr><tr><td>Pasif Investigation</td><td class="num">12</td></tr></tbody></table></div>
+   <div class="card"><h3>Yetkinlikler</h3>
+    <p><b>Zırh:</b> tüm zırhlar ve kalkanlar.<br><b>Silah:</b> basit ve martial silahlar (Blood Hunter multiclass ile).<br><b>Aletler:</b> Thieves' Tools (Hunter's Bane, masa kuralı), Alchemist's Supplies (Blood Hunter multiclass), Disguise Kit, Dragonchess, Three-Dragon Ante (uzmanlık), oyun kartı (uzmanlık), zar.<br><b>Diller ve diğer:</b> Thieves' Cant.</p>
+    <p class="mute small">Persuasion atışlarında Natural Magnetism: d20'de 7 ve altı 8 sayılır. Tactical Skill: yetkin olduğu atışa sonradan bir exploit zarı ekleyebilir.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section data-view="exploitler" class="band"><div class="wrap">
+ <h2>Tactical Exploitler</h2>
+ <p>Masa kuralı: Orion önkoşulunu karşıladığı bütün Tactical Exploit'leri bilir. Bu derece sınırı 3'te (Warlord 9). <span class="star">★</span> işaretliler solo loadout. <span id="exCount" class="mute"></span></p>
+ <div class="card" style="margin:12px 0">
+  <div class="res"><h3>Loadout'lar</h3><span class="mute small" id="loInfo"></span></div>
+  <div class="row" id="loChips" style="margin:6px 0"></div>
+  <div class="row"><input id="loName" placeholder="Yeni loadout adı" aria-label="Yeni loadout adı" style="flex:1 1 180px"><button class="rb" data-act="loNew">Boş oluştur</button><button class="rb" data-act="loCopy">Aktifi kopyala</button><button class="rb" data-act="loDel">Aktifi sil</button><button class="rb" data-act="loReset">Hazırları sıfırla</button></div>
+  <p class="mute small" style="margin:8px 0 0">Aktif loadout'a exploit eklemek ya da çıkarmak için listedeki "Loadout'a ekle" butonunu kullan. Solo dövüş 7 Aralık önerisinden; diğer hazırlar notlardaki görev önerilerinden kuruldu, istediğin gibi değiştir.</p>
+ </div>
+ <div class="row" style="margin:10px 0 6px">
+  <input id="exQ" type="search" placeholder="Exploit ara" aria-label="Exploit ara" style="flex:1 1 200px">
+  <select id="exF" aria-label="Filtre"><option value="known">Bilinenler</option><option value="star">Aktif loadout ★</option><option value="all">Tüm katalog</option></select>
+ </div>
+ <div id="exList"></div>
+</div></section>
+
+<section data-view="ozellikler" class="band"><div class="wrap">
+ <h2>Sınıf özellikleri ve feat'ler</h2>
+ <div class="grid g2" id="feats"></div>
+</div></section>
+
+<section data-view="envanter" class="band"><div class="wrap">
+ <h2>Envanter</h2>
+ <div class="grid g2">
+  <div class="card"><h3>Kuşanılan ve büyülü eşyalar</h3><div id="items"></div></div>
+  <div class="grid">
+   <div class="card"><h3>Para</h3><div class="grid g3" id="coins"></div><p class="mute small">Föydeki değerler: SP 5920, GP 25, PP −2000. Eksi PP, Antonios Ionis'e olan 20K borcun kaydı gibi duruyor.</p></div>
+   <div class="card"><h3>Diğer eşyalar</h3><ul id="gear"></ul>
+    <h3 style="margin-top:12px">Kendi eklediklerin</h3><div id="myItems"></div>
+    <div class="row" style="margin-top:8px"><input id="newItem" placeholder="Eşya adı" aria-label="Yeni eşya" style="flex:1 1 180px"><button class="rb" data-act="addItem">Ekle</button></div></div>
+   <div class="card"><h3>Ağırlık</h3><p>Föyde 122 lb / taşıma sınırı 240 lb.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<section data-view="karakter" class="band"><div class="wrap grid g2">
+ <div class="grid">
+  <div class="card"><h3>Kimlik</h3><table class="stack"><tbody id="ident"></tbody></table></div>
+  <div class="card"><h3>Piety</h3><div id="piety"></div><p class="mute small">Theros piety puanları. Artı ve eksiyle güncelle; hesabına kaydedilir.</p></div>
+  <div class="card"><h3>Föydeki kişilik</h3>
+   <p><b>Kişilik:</b> Experience is everything; live in the moment. I work hard so that I can play hard when the work is done. Nobody stays angry at me or around me for long, since I can defuse any amount of tension. My friends know they can rely on me, no matter what.</p>
+   <p><b>İdealler:</b> Freedom (Chaotic), Power (Evil), Friendship (Good).</p>
+   <p><b>Bağ:</b> I don't know, I just keep going.</p>
+   <p><b>Kusur:</b> I am too enamored of ale, wine, and other intoxicants. <span class="mute">Görünüş notu: yanında içecek bir şey olmadan gezmez.</span></p>
+  </div>
+  <div class="card"><h3>Masadaki tavrı</h3>
+   <p>Sessiz, gözlemci; söyleyecek bir şeyi olunca konuşur. Partinin hiç sahip olmadığı destekçi dostu olmaya çalışır. Exploit kullanırken emir vermez, dostça konuşur: "Help me out!", "I got the left side", "I got your back", "On your left".</p>
+   <p>Köşeye sıkışırsa köprüleri yakar ve içinden canavar çıkar. Otoriteden nefret eder ama otorite olmaktan gizlice hoşlanır. Gerçek sıcaklık görünce sarsılır: "oh... Thank you."</p>
+  </div>
+ </div>
+ <div class="grid">
+  <div class="card"><h3>Aile ve kaçış</h3>
+   <p>Achios lordu Hektor Argyros'un ikinci oğlu. Annesi Eleni, ağabeyi kurmay binbaşı Aias ("Aslan Bey"), hem en yakın dostu hem en büyük rakibi. 18 yaşında tapınak yazmanlığına zorlanınca kılıcını alıp kaçtı; yedi yıldır kaçak.</p>
+   <p><b>Peşindekiler:</b> kuzeni Ikaros / Ikaron (Vengeance paladini, Heliodcu) ve gayrimeşru kuzeni Korinna Damos.</p>
+  </div>
+  <div class="card"><h3>Likantropi</h3>
+   <p>Argyros ailesinde likantropi geni var; bilinen tek yaşayan, aktif likantrop Orion. Masada Grim Hollow dönüşümü kullanılıyor ve Orion bir werecat: hayvan evcil kedi, hibrit form ürkütücü bir ucube. Meletis'te bilinen likantroplar görüldüğü yerde öldürülür.</p>
+   <p class="mute small">İlk dolunayı Pharika Kilisesi'nin yardımı olmadan tek başına atlatmayı planlıyor; sonucu henüz açık.</p>
+  </div>
+  <div class="card"><h3>Yedi yıl</h3><ol id="years" style="padding-left:20px;margin:0"></ol></div>
+  <div class="card"><h3>Evcil kedi</h3>
+   <p>Tiny beast, CR 0. AC 12, HP 2, hız 40 ft, tırmanma 30 ft. STR 3, DEX 15, CON 10, INT 3, WIS 12, CHA 7. Darkvision 30 ft, pasif Perception 11. Keen Smell; Pounce (20 ft düz koşu sonrası pençe isabeti, hedef yere düşer). Pençe: +4, 1 hasar.</p>
+  </div>
+ </div>
+</div></section>
+
+<section data-view="baglantilar" class="band"><div class="wrap">
+ <h2>Bağlantılar</h2>
+ <div class="row" style="margin-bottom:10px"><input id="cQ" type="search" placeholder="Ad, grup ya da yer ara" aria-label="Bağlantı ara" style="flex:1 1 220px"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ad</th><th>Grup ve rol</th><th>Konum</th><th>Ortak geçmiş</th><th>Tutum</th></tr></thead><tbody id="conns"></tbody></table></div>
+</div></section>
+
+<section data-view="kaynaklar" class="band"><div class="wrap">
+ <h2>Kaynaklar ve çelişkiler</h2>
+ <p>Değerler Aralık 2026 kayıtlarından (Warlord 9 / Alternate Blood Hunter 1, 9 Aralık teyidi). Kasım PDF föyüyle çeliştiği yerde yeni kayıt kazandı. Aşağıdakiler senin kararını bekliyor ya da bilgi için duruyor.</p>
+ <div id="flags"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap small">Kaynaklar: Orion notları ve Kasım 2026 PDF föyü (2nd brain kasası). Owlbear sürümü: takip verisi bu tarayıcıda tutulur, atışlar odadaki herkese bildirim olarak gider. <span id="sync"></span></div></footer>
+<div id="roll" role="status" aria-live="polite"></div>
+
+<script>
+{
+const EXPLOITS=[{"n": "Arresting Strike", "d": 1, "c": "1", "p": "", "t": "When you hit a target with a weapon attack, you can expend one Exploit Die and force it to make a Dexterity saving throw. On a failure, add your Exploit Die to the damage roll, and the target's speed is halved until the start of your next turn.", "src": "LLExploits s.2"}, {"n": "Attack Order", "d": 1, "c": "0", "p": "", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. If it takes the Attack action before the start of your next turn, it makes one additional attack.", "src": "LLExploits s.2"}, {"n": "Defensive Order", "d": 1, "c": "0", "p": "", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet, granting it the benefits of the Dodge action until the start of your next turn.", "src": "LLExploits s.3"}, {"n": "Disarm", "d": 1, "c": "1", "p": "", "t": "When you hit a target with a weapon attack, you can expend an Exploit Die and force it to make a Strength saving throw. On a failure, add your Exploit Die to the damage roll, and it drops one object of your choice on the ground in its space.", "src": "LLExploits s.3"}, {"n": "Eloquent Speech", "d": 1, "c": "1", "p": "Intelligence 11 or higher", "t": "You can use Intelligence, in place of Charisma, whenever you make a Deception or Persuasion check. If you do so, you can expend an Exploit Die to treat a d20 roll of 7 or lower as an 8.", "src": "LLExploits s.3"}, {"n": "Feint", "d": 1, "c": "1", "p": "", "t": "As a bonus action, you expend an Exploit Die to feint, forcing a creature that can see you within 15 feet to make a Wisdom saving throw. On a failure, you have advantage on all attacks against that creature until the end of your current turn.", "src": "LLExploits s.3"}, {"n": "First Aid", "d": 1, "c": "1", "p": "proficiency in Medicine", "t": "As an action, you touch a willing, living creature and expend Exploit Dice (up to your Proficiency Bonus). For every Exploit Die spent, that creature regains hit points equal to one roll of its Hit Die + its Constitution modifier (minimum of 0).", "src": "LLExploits s.3"}, {"n": "Heroic Fortitude", "d": 1, "c": "1", "p": "", "t": "When you make a Strength, Dexterity, or Constitution saving throw, you can expend an Exploit Die and add it to your roll. You can do so after you roll, but before you know if you fail.", "src": "LLExploits s.3"}, {"n": "Honor Duel", "d": 1, "c": "1", "p": "Charisma 13 or higher", "t": "As a bonus action, you expend an Exploit Die and challenge a creature within 15 feet that can hear and understand you. For 1 minute, it has disadvantage on attacks against targets other than you. This effect ends if you target another creature with an attack, ability check, or saving throw.\nThe creature can make Wisdom saving throw at the end of each of its turns, ending this effect on a success.", "src": "LLExploits s.9"}, {"n": "Imposing Presence", "d": 1, "c": "1", "p": "Strength 11 or higher", "t": "You can use Strength, in place of Charisma, when you make an Intimidation or Persuasion check. When you do, you can spend an Exploit Die to treat a d20 roll of 7 or lower as an 8.", "src": "LLExploits s.4"}, {"n": "Lunge", "d": 1, "c": "1", "p": "", "t": "When you make a melee attack on your turn, you can spend one Exploit Die and move up to 10 feet immediately before making that attack, even if this would exceed your speed for that turn. On hit, add your Exploit Die to the damage roll.", "src": "LLExploits s.4"}, {"n": "Maneuvering Order", "d": 1, "c": "0", "p": "", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet, and that creature can use its reaction to move up to its speed without provoking Opportunity Attack.", "src": "LLExploits s.4"}, {"n": "Parry", "d": 1, "c": "1", "p": "Dexterity 11 or higher", "t": "While you are wielding a Finesse or Versatile weapon, and a creature you can see hits you with a melee attack, you use a reaction to expend one Exploit Die and add it to your Armor Class against the triggering attack.", "src": "LLExploits s.4"}, {"n": "Precision Strike", "d": 1, "c": "1", "p": "Dexterity 11 or higher", "t": "As part of a weapon attack you can expend one Exploit Die and add it to your attack roll. You can use this Exploit after you roll, but before you know if your attack is a hit or miss.", "src": "LLExploits s.4"}, {"n": "Reposition", "d": 1, "c": "1", "p": "", "t": "As a bonus action, you can expend one Exploit Die to switch places with a conscious and willing creature within 5 feet of you. This movement does not provoke Opportunity Attack.\nAfter switching, you or the creature you switched places with gains temporary hit points equal to your Exploit Die.", "src": "LLExploits s.5"}, {"n": "Riposte", "d": 1, "c": "1", "p": "Dexterity 11 or higher", "t": "When a creature misses you with a melee attack, you use a reaction to expend an Exploit Die to make a melee weapon attack against it. On hit, add your Exploit Die to the damage.", "src": "LLExploits s.5"}, {"n": "Roguish Charm", "d": 1, "c": "1", "p": "Charisma 11 or higher; proficiency in Persuasion", "t": "As an action, you can expend one Exploit Die and force one Humanoid who can hear and understand you within 10 feet to make a Wisdom saving throw. If it is Hostile toward you, it does so with advantage. On a failure, it is Charmed by you for 1 hour, treating you as a friendly acquaintance, though it will not risk its life for you.\nThis effect ends if you or your allies do anything harmful to the Charmed creature. If this Exploit's effects end in this way, the creature realizes that it was deceived by you.\nOnce a creature succeeds on its saving throw against this Exploit, it is immune to this effect for the next 24 hours.", "src": "LLExploits s.5"}, {"n": "Shield Impact", "d": 1, "c": "1", "p": "Strength 11 or higher", "t": "When you are wearing a shield and a creature that you can see hits you with an attack, you use your reaction to expend an Exploit Die and reduce the damage of the attack by your Exploit Die + your Strength modifier (minimum of 1).", "src": "LLExploits s.5"}, {"n": "Skilled Rider", "d": 1, "c": "1", "p": "proficiency in Animal Handling", "t": "When a trained mount you are riding makes an attack roll, damage roll, ability check, or saving throw, you expend an Exploit Die and add it to your mount's roll. You can do so after it rolls, but before you know if it succeeds or fails.", "src": "LLExploits s.5"}, {"n": "Steadfast Order", "d": 1, "c": "0", "p": "", "t": "When you take the Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. Until the beginning of your next turn, it can add your Leadership modifier (minimum of +1) to Strength, Dexterity, and Constitution saving throws.", "src": "LLExploits s.5"}, {"n": "Streetwise", "d": 1, "c": "1", "p": "Charisma 11 or higher", "t": "You can use Charisma, in place of Intelligence, whenever you make an History or Investigation check while in a settlement. When you do so, you can expend an Exploit Die to treat a d20 roll of 7 or lower as an 8.", "src": "LLExploits s.5"}, {"n": "Support Order", "d": 1, "c": "0", "p": "", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. That creature can immediately take the Help, Hide, Search, or Use an Object action.", "src": "LLExploits s.5"}, {"n": "Sweeping Strike", "d": 1, "c": "1", "p": "", "t": "If you hit a creature with a melee weapon attack, you expend an Exploit Die and force it to make its choice of a Strength or Dexterity saving throw. On a failure, add your Exploit Die to the damage roll and the creature is knocked Prone.", "src": "LLExploits s.6"}, {"n": "Taunting Strike", "d": 1, "c": "1", "p": "Charisma 11 or higher", "t": "When you hit a creature within 15 feet with a weapon attack, you can expend one Exploit Die to taunt it. Add your Exploit Die to the damage roll, and until the start of your next turn, it has disadvantage on attacks against targets other than you.", "src": "LLExploits s.6"}, {"n": "Crescendo of Violence", "d": 2, "c": "1", "p": "", "t": "When another creature within 30 feet that can see or hear you scores a critical hit, you can use your reaction to spend Exploit Dice (up to your Proficiency Bonus), and grant that creature temporary hit points equal to the Exploit Dice you spent + your Leadership modifier.\nTemporary hit points from this Exploit last for 1 minute.", "src": "LLExploits s.8"}, {"n": "Crippling Strike", "d": 2, "c": "1", "p": "", "t": "When you hit a target with a weapon attack, you can expend an Exploit Die to attack one of its senses, forcing it to make a Constitution saving throw. On a failure, add your Exploit Die to the damage roll, and it is Blinded, Deafened, or can't speak (your choice) until the beginning of your next turn.", "src": "LLExploits s.8"}, {"n": "Enlivening Order", "d": 2, "c": "0", "p": "", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. Until the start of your next turn, that creature's speed increases by 5 times your Leadership modifier (a minimum of 5 feet), the distance it can long and high jump doubles, and it has advantage on all Acrobatics and Athletics checks.", "src": "LLExploits s.8"}, {"n": "Exposing Strike", "d": 2, "c": "1", "p": "", "t": "When you hit a target with a weapon attack, you can expend an Exploit Die to weaken it. The first attack made against it before the start of your next turn has advantage, and on hit, that attack deals bonus damage equal to your Exploit Die.", "src": "LLExploits s.8"}, {"n": "Glancing Blow", "d": 2, "c": "1", "p": "", "t": "When you make a melee weapon attack and miss, you can expend an Exploit Die to immediately repeat your attack against another target within the reach of your weapon. On hit, add your Exploit Die to the damage roll of that attack.", "src": "LLExploits s.8"}, {"n": "Heroic Will", "d": 2, "c": "1", "p": "", "t": "When you make an Intelligence, Wisdom, or Charisma saving throw, you can expend one Exploit Die and add it to your roll. You can do so after you roll, but before you know if you fail.", "src": "LLExploits s.9"}, {"n": "Hold the Line", "d": 2, "c": "1", "p": "Strength or Constitution 13 or higher", "t": "As a bonus action, you can expend an Exploit Die to form your allies into a defensive position. You and allied creatures within 10 feet that are wielding a weapon or shield have the benefits of half cover, which also applies to ability checks and saving throws to avoid being moved against your will.\nThis Exploit's effects end for all creatures if you leave your space, and they have no effect on Incapacitated creatures.", "src": "LLExploits s.9"}, {"n": "Insightful Order", "d": 2, "c": "0", "p": "Intelligence 13 or higher", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. The target adds your Leadership modifier to the first attack roll it makes before the start of your next turn.", "src": "LLExploits s.9"}, {"n": "Intimidating Command", "d": 2, "c": "1", "p": "Charisma 13 or higher", "t": "As a bonus action, you can expend an Exploit Die to shout a one-word command at a creature that can hear you within 30 feet, forcing it to make a Wisdom saving throw. On a failure, it is compelled to obey your command to the best of its ability on its next turn unless its actions are directly harmful to it.", "src": "LLExploits s.9"}, {"n": "Menacing Shout", "d": 2, "c": "1", "p": "Constitution or Charisma 13 or higher", "t": "As a bonus action, you can expend an Exploit Die to force a creature within 30 feet that can hear you to make a Wisdom saving throw. On a failure, it is Frightened of you until the end of your next turn, or until you are Incapacitated.", "src": "LLExploits s.9"}, {"n": "Redirect", "d": 2, "c": "1", "p": "", "t": "When a creature you can see misses you with a melee attack, you can use your reaction to expend an Exploit Die and force it to attack another creature of your choice within range of its attack, adding your Exploit Die to its attack roll.", "src": "LLExploits s.10"}, {"n": "Rejuvenating Order", "d": 2, "c": "0", "p": "", "t": "As part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. That creature can instantly repeat one saving throw to end one condition currently affecting it.", "src": "LLExploits s.10"}, {"n": "Rending Strike", "d": 2, "c": "1", "p": "Strength 13 or higher", "t": "When you hit a target with a melee weapon attack, you can expend one Exploit Die to target its defenses and force it to make a Dexterity saving throw. On a failure, add your Exploit Die to your damage roll, and its Armor Class is reduced by 1 until the damage is repaired. This effect is cumulative.", "src": "LLExploits s.10"}, {"n": "Resilient Order", "d": 2, "c": "0", "p": "", "t": "When you take the Attack action, you can forgo an attack to issue this Order to a creature that can see or hear you within 30 feet. Until the beginning of your next turn, it can add your Leadership modifier (minimum of +1) to Wisdom, Charisma, and Intelligence saving throws.", "src": "LLExploits s.10"}, {"n": "Ringing Strike", "d": 2, "c": "1", "p": "Strength 13 or higher", "t": "When you hit a creature with a melee weapon attack, you can expend an Exploit Die and force it to make a Wisdom saving throw. On a failure, it must subtract 1d4 from all attack rolls, ability checks, and saving throws the next minute.\nThe creature can repeat this Wisdom saving throw at the end of each of its turns, ending this effect on a success.", "src": "LLExploits s.10"}, {"n": "Soothing Speech", "d": 2, "c": "1", "p": "proficiency in Persuasion", "t": "As an action, you expend one Exploit Die and speak to all creatures that can hear and understand you within 20 feet, forcing them to make a Charisma saving throw. On a failed save, creatures become Indifferent toward any creature that they can see for the next 10 minutes.\nThis effect ends if a creature takes damage, is forced to make a saving throw, or it witnesses an ally being harmed.", "src": "LLExploits s.11"}, {"n": "Surprise Attack", "d": 2, "c": "1", "p": "Intelligence 13 or higher", "t": "As an action, you can expend one Exploit Die to command another creature that can see or hear you within 30 feet to immediately make a single weapon attack with advantage. On hit, it deals bonus damage equal to your Exploit Die.", "src": "LLExploits s.11"}, {"n": "Wild Charge", "d": 2, "c": "1", "p": "", "t": "As an action, you can expend one Exploit Die and choose another creature that can see or hear you within 30 feet. It can immediately move up to its speed toward a hostile creature and make one melee weapon attack against it.\nOn hit, it deals additional damage equal to your Exploit Die, and if the target is equal to its size or smaller, it must succeed on a Strength saving throw or fall prone.", "src": "LLExploits s.11"}, {"n": "Daring Rescue", "d": 3, "c": "1", "p": "", "t": "You can use this Exploit once per short or long rest.\nWhen a Friendly creature that you can see within 30 feet is reduced to 0 hit points, you can use your reaction to expend an Exploit Die, gaining temporary hit points equal to your level and moving up to twice your speed.\nIf you move within 5 feet of the downed creature and have a free hand, you can pick them up and carry them up to your remaining speed. If you provoke Opportunity Attack, attacks target you, not the creature you are carrying.\nAt the end of this movement, you stand the creature up, it gains 1 hit point, and your temporary hit points transfer to it.", "src": "LLExploits s.13"}, {"n": "Forgotten Knowledge", "d": 3, "c": "1", "p": "proficiency in History", "t": "You can use this Exploit once per short or long rest.\nYou can expend an Exploit Die to spend 10 minutes focused on a person, object, or location you can see, after which, you remember a piece of lore about the subject of your focus.\nThis lore might consist of modern tales, forgotten stories, or even secret lore that was never widely known. The more information you have about your focus, the more precise and detailed the information you seem to remember about it.", "src": "LLExploits s.13"}, {"n": "Heroic Focus", "d": 3, "c": "1", "p": "Constitution 15 or higher", "t": "You can use this Exploit once per short or long rest.\nAs a bonus action, you can expend one Exploit Die to enter a heightened state of focus, which requires your concentration and grants you the benefits below for 1 minute:\n• Your walking, climbing, and swimming speed is doubled.\n• You gain a +2 bonus to your Armor Class.\n• You have advantage on all Dexterity saving throws.\n• You gain a special action on each of your turns that can only be used to Dash, Disengage, Hide, Search, Use an Object, or to make a single weapon attack.", "src": "LLExploits s.13"}, {"n": "Incite Violence", "d": 3, "c": "1", "p": "Intelligence or Charisma 15 or higher", "t": "You can use this Exploit once per short or long rest.\nAs an action, you can expend an Exploit Die and whisper violent words to a creature that can understand you within 5 feet, forcing it to make a Wisdom saving throw.\nOn a failure, it takes psychic damage equal to twice your Exploit Die and uses its reaction to make one melee attack against a target of your choice within its reach. If no target is within its reach, this creature has disadvantage on the first attack roll it makes before the start of your next turn.", "src": "LLExploits s.13"}, {"n": "Inspirational Speech", "d": 3, "c": "1", "p": "Charisma 15 or higher", "t": "You can use this Exploit once per short or long rest.\nYou can expend an Exploit Die to spend 1 minute giving an inspirational speech to a number of creatures that can hear you equal to 1 + your Charisma modifier. At the end of this speech, targets gain temporary hit points equal to your level.\nWhile the temporary hit points from this Exploit last, the creatures have advantage on Wisdom saving throws.", "src": "LLExploits s.14"}, {"n": "Pack Tactics", "d": 3, "c": "1", "p": "Wisdom 15 or higher", "t": "You can use this Exploit once per short or long rest.\nAs a bonus action, you can expend one Exploit Die to signal creatures of your choice within 30 feet that see or hear you to fight as a pack. Until the end of your next turn, you and these creatures have advantage on attack rolls, so long as another member of this pack is within 5 feet of your target.\nOn subsequent turns, you can use a bonus action to extend this effect until the end of your next turn without spending an Exploit Die, for a maximum duration of 1 minute.", "src": "LLExploits s.14"}, {"n": "Perilous Gambit", "d": 3, "c": "1", "p": "", "t": "You can use this Exploit once per short or long rest.\nAs a bonus action, you can expend an Exploit die to taunt a creature that can see you within 30 feet, imposing the effects below for 1 minute. It fails if the target cannot be Charmed.\n• It has advantage on any attack roll it makes against you, but it has disadvantage on all other attack rolls.\n• If it moves, it can only move closer to you.\n• Any creature under the effect of one of your Exploits has advantage on its attack rolls against this creature.\nThe creature can make a Wisdom saving throw at the end of each of its turns, ending the effect on a success. If you are within 30 feet of it, it has disadvantage on this saving throw.", "src": "LLExploits s.14"}, {"n": "Recruit Informant", "d": 3, "c": "1", "p": "Charisma or Intelligence 15 or higher", "t": "You can use this Exploit once per short or long rest.\nYou can expend an Exploit Die and spend 1 hour to recruit a Humanoid Informant in settlement of significant size. There must be a willing Humanoid, such as an urchin, criminal, spy, thief, or another rapscallion, as determined by the DM.\nYour Informant won't aid you in combat or risk their life, but will gather information, rumors, news, and secrets from their settlement. During each long rest, they will seek you out and deliver this information if you are in that settlement.\nYour Informant remains in your service until you dismiss them or they die. However, you do not regain the Exploit Die spent on this Exploit until they leave your service.\nHaving more than one Informant in a settlement increases the accuracy and secrecy of information they can gather.", "src": "LLExploits s.15"}, {"n": "Recruit Mercenary", "d": 3, "c": "1", "p": "Charisma or Intelligence 15 or higher", "t": "You can use this Exploit once per short or long rest.\nYou can expend one Exploit Die and spend 1 hour to recruit one Humanoid Mercenary in a settlement of significant size. There must be a willing Humanoid, such as a bounty hunter, an adventurer, or sellsword, as determined by the DM.\nYou choose to recruit a Brute or Scout, which determines certain traits in its stat block below. They use this stat block and roll their own initiative in combat. On their turn, they do their best to follow any orders you have given. If not, they will defend themselves to the best of their ability.\nThe Mercenary remains in your service until you dismiss them, they abandon you, or they die. You cannot regain this Exploit Die until the Mercenary leaves your service.\nYou can only have one Mercenary in your service at a time. Recruiting another causes others to abandon you.", "src": "LLExploits s.15"}, {"n": "Stand the Fallen", "d": 3, "c": "1", "p": "", "t": "You can use this Exploit once per short or long rest.\nAs an action, you expend Exploit Dice (up to your Proficiency Bonus) to let forth an inspiring shout. Choose allied creatures that can hear you within 30 feet to regain hit points equal to the Exploit Dice you spent + your Leadership modifier.\nYou can target Unconscious creatures at 0 hit points.", "src": "LLExploits s.16"}, {"n": "Survey Settlement", "d": 3, "c": "1", "p": "Dexterity or Charisma 15 or higher", "t": "You can use this Exploit once per short or long rest.\nYou can expend an Exploit Die and spend 1 hour gathering information on 1 square mile of a settlement. You then gain knowledge about three of the following related to that area:\n• Any active factions and faction outposts within the area.\n• Prominent buildings, gathering places, and cultural sites.\n• Powerful political, religious, or military leaders.\n• Loyalties, beliefs, rumors, and fears of the local populace.\n• Secret alleyways, doors, hideouts, or storefronts.", "src": "LLExploits s.15"}, {"n": "Survey Wilderness", "d": 3, "c": "1", "p": "Strength or Wisdom 15 or higher", "t": "You can use this Exploit once per short or long rest.\nYou can expend an Exploit Die and spend 1 hour gathering information on 1 square mile of wilderness. You then gain knowledge about three of the following related to that area:\n• Any settlements or camps with five or more occupants.\n• Prominent natural formations, bodies of water, and ruins.\n• Local plants, animals, weather, and ecosystems.\n• Powerful (CR 1 or higher) creatures that reside within, or have passed through the area within the last 24 hours.\n• Secret trails, entrances, groves, or monster lairs.", "src": "LLExploits s.16"}, {"n": "Tactical Reposition", "d": 3, "c": "1", "p": "Intelligence 15 or higher", "t": "You can use this Exploit once per short or long rest.\nAs an action, you can expend one Exploit Die and dictate a strategic course of action to a number of creatures equal to your Leadership modifier (minimum of 1) within 30 feet that can see or hear you. Creatures can use their reaction to move up to their speed without provoking Opportunity Attack.", "src": "LLExploits s.16"}, {"n": "War Cry", "d": 3, "c": "1", "p": "Constitution or Charisma 15 or higher", "t": "You can use this Exploit once per short or long rest.\nAs an action, you can expend an Exploit Die to issue forth a mighty cry, forcing creatures of your choice that can hear you in an adjacent 30-foot cone to make a Wisdom saving throw. On a failed save, creatures drop whatever they are holding and are Frightened of you for 1 minute.\nIf a Frightened creature can't see or hear you, it can use its action repeat the saving throw, ending the effect on a success.", "src": "LLExploits s.16"}, {"n": "Clandestine Source", "d": 4, "c": "1", "p": "proficiency in Thieves' Cant", "t": "You can use this Exploit once per short or long rest.\nWhile in a settlement of sufficient size, you can expend an Exploit Die and spend 1 hour seeking out a significant figure of the criminal underworld to ask questions of.\nIf such a figure exists, you approach them alone, and make a DC 15 Intelligence or Charisma saving throw (your choice) to convince them to grant you an audience. On a failure, your body is left Unconscious somewhere in that settlement.\nOn a success, you can ask the figure up to five questions. They answer each question with one word (yes, no, maybe, or unclear). If a one-word answer is misleading, the figure might instead offer a short phrase as an answer to your question.\nOnce you use this Exploit in a settlement (successfully or unsuccessfully), you cannot use it there again for 7 full days.", "src": "LLExploits s.17"}, {"n": "Equip Militia", "d": 4, "c": "1", "p": "", "t": "You can use this Exploit once per short or long rest.\nYou can expend one Exploit Die and spend 1 hour training a number of Humanoids equal to your level. Any creature that spends an hour training with you gains two benefits from the list below, which last until the creature finishes a long rest. You cannot regain this Exploit Die while these benefits last:\n• They gain proficiency with one martial weapon.\n• They gain proficiency with light armor and shield.\n• They gain temporary hit points equal to your level.\n• They gain proficiency in one of the following skills: Animal Handling, Athletics, Medicine, Survival, or Stealth.\n• They gain proficiency in Wisdom saving throws.", "src": "LLExploits s.18"}, {"n": "Expert Focus", "d": 4, "c": "1", "p": "", "t": "You can use this Exploit once per short or long rest.\nAs an action, you expend an Exploit Die to temporarily focus on one of your skills. Choose a skill or tool you are proficient in. For 1 hour, whenever you make an ability check with that skill you gain a bonus to your roll equal to your Exploit Die.", "src": "LLExploits s.18"}, {"n": "Heroic Order", "d": 4, "c": "0", "p": "Dexterity 17 or higher", "t": "You can use this Exploit once per short or long rest.\nAs part of your Attack action, you can forgo an attack to issue this Order to another creature that can see or hear you within 30 feet. Until the start of your next turn, that creature gains Resistance to all damage, and it has advantage on all attack rolls, ability checks, and saving throws.", "src": "LLExploits s.18"}, {"n": "Revitalizing Order", "d": 4, "c": "0", "p": "", "t": "You can use this Exploit once per short or long rest.\nAs part of your Attack action, you can forgo an attack to issue this Order to another creature within 30 feet that died within the last minute. It regains hit points equal to your level + your Leadership modifier and can stand up.\nThis Exploit cannot return a creature to life that has died of old age, nor does it restore missing body parts.", "src": "LLExploits s.18"}, {"n": "Unbreakable", "d": 4, "c": "1", "p": "Constitution 17 or higher", "t": "You can use this Exploit once per short or long rest.\nIf you take damage that would reduce you to 0 hit points, even if that damage would kill you outright, you can expend Exploit Dice (up to your Proficiency Bonus) and fall to 1 hit point instead. Then, you gain temporary hit points equal to two Exploit Dice per each Exploit Die you spent.", "src": "LLExploits s.19"}, {"n": "Victory Surge", "d": 4, "c": "1", "p": "", "t": "You can use this Exploit once per short or long rest.\nAs an action, you can expend an Exploit Die to drive another creature within 30 feet that can see or hear you to fight as never before. The creature can use its reaction to move up to its full speed and take a single action or bonus action.", "src": "LLExploits s.19"}, {"n": "Contingency Plan", "d": 5, "c": "1", "p": "Intelligence 19 or higher", "t": "You can use this Exploit once per long rest.\nAt the end of a long rest, you can expend one of your Exploit Dice to put an undisclosed contingency plan into place. Until you activate this Exploit again you cannot regain this Exploit Die. You can only have one contingency plan at a time.\nAs an action, you can reveal your previously undisclosed plan (which you make up at the time of its reveal) and make a DC 20 Intelligence check. You may add a skill the DM deems appropriate to your plan. On a success, your secret plans and preparations take effect perfectly as you described them.\nThe cost to execute the plan cannot exceed 5,000 gold, and the effects should not exceed those of a 7th-level spell.\nFor example, you might reveal that you secretly purchased a perfect spell scroll last time you were in a town, or that you paid a mercenary band or airship to come to your rescue.", "src": "LLExploits s.20"}, {"n": "Final Strike", "d": 5, "c": "1", "p": "", "t": "You can use this Exploit once per long rest.\nAs an action you expend an Exploit Die to order a number of Friendly creatures (up to your Leadership modifier) who can hear you within 30 feet to strike a single foe. These creatures immediately take the Attack action (including Extra Attacks), or cast a spell of 5th-level or lower with a casting time of one action. All attacks and spells must target the designated foe.", "src": "LLExploits s.21"}, {"n": "Subjugate Thrall", "d": 5, "c": "1", "p": "Wisdom or Charisma 19 or higher", "t": "You can use this Exploit once per long rest.\nAs an action, you can expend an Exploit Die and attempt to dominate one Humanoid that can hear and understand you within 30 feet, forcing it to make a Charisma saving throw.\nOn a failed save, that Humanoid is Charmed by you for 8 hours. It repeats this saving throw any time it takes damage, ending the effects of this Exploit on a success.\nWhile Charmed, you can use your bonus action to issue them a command, specifying a simple or general course of action such as \"attack that creature\" or \"fetch that object\", which they do their best to obey. If they do not receive any orders, they defend themselves to the best of their ability.", "src": "LLExploits s.21"}];
+const AB={STR:16,DEX:12,CON:18,INT:14,WIS:14,CHA:18};
+const PB=4;
+const mod=s=>Math.floor((s-10)/2);
+const sg=n=>(n>=0?'+':'')+n;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TR={STR:'Güç',DEX:'Çeviklik',CON:'Dayanıklılık',INT:'Zekâ',WIS:'Bilgelik',CHA:'Karizma'};
+const SAVEPROF={WIS:1,CHA:1};
+// p: 1 prof, 2 expertise ; extra for item-based fixed bonus
+const SKILLS=[['Acrobatics','DEX',0],['Animal Handling','WIS',0],['Arcana','INT',1,'Occult Lore'],['Athletics','STR',2,'Skill Expert uzmanlığı'],['Deception','CHA',1],['History','INT',2,'The Art of War'],['Insight','WIS',1],['Intimidation','CHA',1],['Investigation','INT',0],['Medicine','WIS',0],['Nature','INT',0],['Perception','WIS',1,'Görmeye dayalıda avantaj (Watchful Helm)'],['Performance','CHA',0],['Persuasion','CHA',1,'7 ve altı 8 sayılır'],['Religion','INT',0],['Sleight of Hand','DEX',0],['Stealth','DEX',0,'Molten Bronze Skin dezavantajı kaldırır'],['Survival','WIS',0]];
+const SOLO=['Parry','Heroic Fortitude','Precision Strike','Arresting Strike','Riposte','Heroic Will','Exposing Strike','Crippling Strike','Intimidating Command','Heroic Focus','War Cry'];
+const LOADOUTS={'Solo dövüş':SOLO,
+ 'Parti desteği':['Attack Order','Defensive Order','Maneuvering Order','Steadfast Order','Support Order','Resilient Order','Rejuvenating Order','Enlivening Order','Insightful Order','Parry','Heroic Fortitude','Heroic Will','Daring Rescue','Stand the Fallen'],
+ 'Vahşi doğa':['Survey Wilderness','Parry','Heroic Fortitude','Heroic Will','Precision Strike','Exposing Strike','Hold the Line','Heroic Focus'],
+ 'Şehir':['Survey Settlement','Streetwise','Roguish Charm','Imposing Presence','Soothing Speech','Recruit Informant','Recruit Mercenary','Parry','Heroic Will'],
+ 'Harabe ve mağara':['Forgotten Knowledge','Hold the Line','Parry','Riposte','Heroic Fortitude','Heroic Will','Ringing Strike','Heroic Focus']};
+const lo=()=>S.loadouts[S.lo]||[];
+const PROFS=['Persuasion','History','Intimidation','Deception','Insight','Perception','Athletics','Arcana',"Thieves' Cant"];
+const ATKS=[
+ {n:'Moon-Touched Longsword · tek el',hit:8,dmg:'1d8+3',t:'slashing · 5 ft · Versatile Fighting +1 dahil (kalkansız)'},
+ {n:'Moon-Touched Longsword · iki el',hit:8,dmg:'1d10+3',t:'slashing · 5 ft'},
+ {n:'Longbow',hit:5,dmg:'1d8+1',t:'piercing · 150/600 ft'},
+ {n:'Kalkanla longsword',hit:7,dmg:'1d8+3',t:'Versatile Fighting bonusu yok'}];
+const CONDS=['Konsantrasyon (Heroic Focus)','Inspiration','Blinded','Charmed','Frightened','Grappled','Incapacitated','Poisoned','Prone','Restrained','Stunned','Unconscious','Yorgunluk 1','Yorgunluk 2'];
+const ITEMS=[["Molten Bronze Skin (Plate Armor)", "MOT · requires attunement", ["This magical armor appears as a jug of molten bronze. When you attune to it, the bronze adheres and contours to your skin. The armor can be worn under normal clothes, but it doesn't impede bodily functions. Once you put it on, it can't be removed unless you choose to do so.", "While wearing the armor, you have resistance to fire damage. The armor also doesn't impose disadvantage on Dexterity (Stealth) checks.", "Plate (PHB): AC 18. Strength 15. Weight 65 lb."]], ["Watchful Helm", "CM · requires attunement", ["While you wear this helm, you gain a +1 bonus to AC and remain aware of your surroundings even while you're asleep, and you have advantage on Wisdom (Perception) checks that rely on sight.", "As a bonus action, you can cast the see invisibility spell from the helm. Once this property of the helm is used, it can't be used again until the next dawn."]], ["Cloak of Protection", "DMG · requires attunement", ["You gain a +1 bonus to AC and saving throws while you wear this cloak."]], ["Periapt of Wound Closure", "DMG · requires attunement", ["While you wear this pendant, you stabilize whenever you are dying at the start of your turn. In addition, whenever you roll a Hit Die to regain hit points, double the number of hit points it restores."]], ["Moon-Touched Sword (Longsword)", "XGE", ["In darkness, the unsheathed blade of this sword sheds moonlight, creating bright light in a 15-foot radius and dim light for an additional 15 feet.", "Longsword (PHB): 1d8 slashing, versatile (1d10). Weight 3 lb."]], ["Horn of Silent Alarm", "XGE", ["This horn has 4 charges. When you use an action to blow it, one creature of your choice can hear the horn's blare, provided the creature is within 600 feet of the horn and not deafened. No other creature hears sound coming from the horn. The horn regains 1d4 expended charges daily at dawn."]], ["Boots of False Tracks", "XGE", ["Only humanoids can wear these boots. While wearing the boots, you can choose to have them leave tracks like those of another kind of humanoid of your size."]], ["Bag of Holding", "DMG", ["This bag has an interior space considerably larger than its outside dimensions, roughly 2 feet in diameter at the mouth and 4 feet deep. The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet. The bag weighs 15 pounds, regardless of its contents. Retrieving an item from the bag requires an action.", "If the bag is overloaded, pierced, or torn, it ruptures and is destroyed, and its contents are scattered in the Astral Plane. If the bag is turned inside out, its contents spill forth, unharmed, but the bag must be put right before it can be used again. Breathing creatures inside the bag can survive up to a number of minutes equal to 10 divided by the number of creatures (minimum 1 minute), after which time they begin to suffocate.", "Placing a bag of holding inside an extradimensional space created by a Heward's handy haversack, portable hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through it to a random location on the Astral Plane. The gate then closes. The gate is one-way only and can't be reopened."]], ["Longbow", "PHB", ["1d8 piercing. Ammunition (range 150/600), heavy, two-handed. Weight 2 lb."]]];
+const GEAR=['Bir takım şık giysi','Mühür yüzüğü','Soy kütüğü belgesi','Longbow','Scale Mail (45 lb, yedek)','Disguise Kit','Dragonchess seti','Three-Dragon Ante seti','Oyun kartı seti','Zar seti'];
+const FEATS=[["Leadership Style: Captain", "Warlord 1 · LLAW", ["You lead with personality, bravery, and boldness. Charisma is your Leadership Score. You also gain proficiency in heavy armor and your choice of either Intimidation or Persuasion."], ""], ["Inspiring Word", "Warlord 1 · LLAW", ["Your words encourage others to fight on. At 1st level, you can use a bonus action to shout at another creature within 30 feet that can hear you. Your target regains hit points equal to one roll of its Hit Die + your Leadership modifier. Though it does not expend a Hit Die as part of this ability.", "You can use this feature the number of times indicated in the Inspiring Word column on the Warlord table. You regain all expended uses when you finish a short or long rest."], "Föyde 5 kullanım."], ["Fighting Style: Versatile Fighting", "Warlord 2 · LLStyles", ["While wielding a single versatile weapon and no shield, you gain a +1 bonus to your attack rolls with that weapon. While doing so, you can use your bonus action to make a grapple or shove attack, or to take the Use an Object action."], ""], ["Fighting Style: Dual Wielding", "Blood Hunter 1 · LLStyles", ["While two-weapon fighting, you make your off-hand attack as part of your Attack action instead of your bonus action, and you add your ability modifier to the damage of this attack. You cannot also make an attack with your bonus action that turn."], "9 Aralık kaydına göre seçili. Her elde bir Light yakın dövüş silahı gerekir."], ["Exploit Dice", "Warlord 2 · LLAW", ["The Warlord table shows the number of Exploit Dice you have to perform Exploits you know. Most of your Exploits will require you to spend Exploit Dice to use them. You can only use one Exploit per attack, ability check, or saving throw, and you regain all expended Exploit Dice when you finish a short or long rest.", "Your Exploit Dice begin as d4s and increase in size as you gain levels in this class, as shown in the Exploit Die column of the Warlord table. Also, whenever you add an Exploit Die to a roll, always roll it and add it to the result."], "Masada 5d8."], ["Tactical Skill", "Warlord 2 · LLAW", ["Dedicated training has also honed your skills. Whenever you make an ability check with a tool or skill you are proficient in, you can expend an Exploit Die and add it to your roll. You can do so after you roll the d20 but before you know the outcome."], ""], ["Advanced Tactics", "Academy of Tactics 3 · LLAW", ["Your ability to learn and execute strategies in combat exceeds most other commanders and even formally trained Warlords. You gain the following benefits to your Warlord features:", "Exploits. You learn two additional 1st-degree Tactical Exploits of your choice. These Exploits do not count against your number of Exploits Known, but they can be replaced.", "You learn additional Tactical Exploits following the same rules at certain levels: at 5th level you learn two 2nd-degree Exploits, and at 9th level you learn one 3rd-degree Exploit.", "Exploit Dice. Your total number of Exploit Dice increases by 1, and all of your Exploit Dice increase to become d6s.", "At certain Warlord levels your Exploit Dice increase again; at 5th level (d8), at 11th level (d10), and at 17th level (d12)."], ""], ["The Art of War", "Academy of Tactics 3 · LLAW", ["You have studied the great histories of warfare and combat. You gain proficiency in History and two Gaming Sets of your choice, and you add double your Proficiency Bonus to any ability check that uses these proficiencies."], ""], ["Strategic Adjustments", "Academy of Tactics 3 · LLAW", ["You are constantly adapting to meet any challenge. During a long rest, you can spend 1 hour reviewing strategies and tactics and replace a Tactical Exploit you know with another of the same Degree.", "When you reach 6th level in this class, you can use this feature during a short rest."], "Masa kuralıyla Orion önkoşulunu karşıladığı bütün Tactical Exploit'leri biliyor."], ["Extra Attack", "Warlord 5 · LLAW", ["Beginning at 5th level, you can attack twice, instead of once, whenever you take the Attack action on your turn. Moreover, if you use your action to Dash or to Disengage you can make one weapon attack as a bonus action on that turn."], ""], ["Brains over Brawn", "Academy of Tactics 6 · LLAW", ["You wield your comrades as other warriors wield weapons. If you only use Tactical Exploits with your entire action, you can use your bonus action to take the Disengage or Search action, or to use one Order Exploit, such as attack order."], ""], ["Know Your Enemy", "Academy of Tactics 6 · LLAW", ["You have a gift for identifying weak points. When you take the Search action, you can focus on a creature you can see within 30 feet (DC = 8 + its Challenge Rating). If you have seen it get hit by an attack, add your Warlord level to this roll.", "On a success, you learn one characteristic of your choice from the list below. On a failure, you can't use this feature on this creature again until you see it get hit by another attack:", "Armor Class · Highest Ability Score · All Special Senses · Lowest Ability Score · Resistances, Immunities, & Vulnerabilities · One Trait or Action from its stat block"], ""], ["Valiant Leader (Captain)", "Warlord 7 · LLAW", ["You can target creatures that are Unconscious, but not dead, with your Inspiring Word, even though they cannot hear you."], ""], ["Rallying Cry", "Warlord 9 · LLAW", ["You rally allies to find success when they might otherwise fail. Starting at 9th level, when another creature that can hear you within 30 feet fails a saving throw, you can use your reaction to rally it. The creature rolls its saving throw again, and adds your Leadership modifier to its new result.", "You can use this reaction once per short or long rest. You gain second use at 13th level and a third use at 17th level."], ""], ["Hunter's Bane", "Alternate Blood Hunter 1 · LLABH", ["You have survived the Hunter's Bane, a dark alchemical ritual that suffuses your blood with sinister magic, granting you the abilities of a Blood Hunter. At 1st level, you gain the following:", "Occult Lore. This ritual has infused you with an instinctive knowledge of dark and vile creatures. You gain proficiency in either Arcana, Nature, or Religion. If you choose a skill that you are already proficient in, you instead add double your Proficiency Bonus to any ability checks you make with that skill.", "Sinister Insight. The Hunter's Bane has granted you an increased awareness of evil. As a bonus action, you can use this insight to analyze one creature you can see within 30 feet. Make a Constitution ability check using the skill proficiency from the table below that corresponds to its creature type (DC equals 8 + its CR: Arcana for Aberrations, Dragons, Monstrosities; Nature for Beasts, Elementals, Oozes, Plants; Religion for Celestials, Fey, Fiends, Undead.", "If you succeed on the check, you learn one characteristic of your choice (Armor Class, Highest Ability Score, All Special Senses, Lowest Ability Score, Resistances, Immunities, & Vulnerabilities, One Trait or Action from its stat block). If you fail, you can't use this feature on that target again until you finish a long rest, or you damage it with a weapon attack or one of your Blood Rites.", "If your choice doesn't apply to that creature, your DM will reveal another characteristic or weakness to you, such as a troll's Regeneration being stopped by fire damage."], "Occult Lore seçimi Arcana. Masa kuralı: Sinister Insight yerine Thieves' Tools yetkinliği."], ["Feat: Skill Expert", "TCE", ["You have honed your proficiency with particular skills, granting you the following benefits:", "• Increase one ability score of your choice by 1, to a maximum of 20.", "• You gain proficiency in one skill of your choice.", "• Choose one skill in which you have proficiency. You gain expertise with that skill, which means your proficiency bonus is doubled for any ability check you make with it. The skill you choose must be one that isn't already benefiting from a feature, such as Expertise, that doubles your proficiency bonus."], "Seçimler: +1 STR, Perception yetkinliği, Athletics uzmanlığı."], ["Feat: Natural Magnetism", "LaserLlama Compendium of Feats", ["Something about your personality and bearing makes others want to be near you. You gain the benefits on the table below that correspond to your Charisma modifier and lower.", "If your Charisma modifier increases, the benefits you gain from this Feat also increase with your Charisma modifier:", "+1: You gain proficiency with one gaming set of your choice.", "+2: The first time you meet a Humanoid, they treat you as Friendly instead of Indifferent.", "+3: You gain proficiency in your choice of Performance, Persuasion, or Intimidation.", "+4: Whenever you make a Persuasion check, you treat a d20 roll of 7 or lower as an 8.", "+5: When you make a Wisdom saving throw, you can make a Charisma saving throw instead."], "CHA +4: ilk dört basamak etkin."], ["Dark Gift: Watchers", "VRGR", ["Something is always watching you and draws ethereal spirits that take the form of creatures made of shadowstuff, usually in the shape of Tiny beasts, that follow you and gather in your general vicinity. These creatures act like normal examples of their kind, but their behavior suggests a hint of malice. No matter what precautions you take, you can't permanently drive these spirits away. They always return, wait just beyond the reach of deterrents, or later crawl out of your clothes and equipment.", "Borrowed Eyes. As an action, you can influence the presence guiding the watchers for 1 hour. For the duration, you gain advantage on Intelligence (Investigation) and Wisdom (Perception) checks, and you can't be blinded. Once you use this feature, you can't use it again until you finish a long rest.", "Dread Presence. You have disadvantage on Charisma (Deception), Charisma (Performance), and Charisma (Persuasion) checks made against creatures that can see the watchers, and you have disadvantage on saving throws made against the scrying spell.", "You can temporarily disperse or hide the watchers with some effort. With 1 minute of work and a successful DC 15 Charisma (Animal Handling) check, you can suppress your Borrowed Eyes and Dread Presence for 1 hour. Once you successfully suppress these features, you can't do so again until you finish a long rest."], "Watchers'ın aldığı biçim (d8 tablosu) kayıtlı değil."], ["Ability Score Improvement ×2", "Warlord 4, 8", ["When you reach 4th level, and again at 8th, 12th, 16th, and 19th level, you can increase one ability score of your choice by 2, or you can increase two ability scores of your choice by 1. As normal, you can't increase an ability score above 20 using this feature."], "Föyde: CON, CHA, STR, WIS."]];
+const IDENT=[['Doğum','9 Ocak 1076 · Oğlak'],['Yaş','25'],['Köken','Batı Listesli, Achios'],['Boy, kilo','1,71 m · 68 kg'],['Saç, göz','Bembeyaz (bütün aile gibi) · mavi'],['Geçmiş','Noble'],['Hizalama','Chaotic Neutral'],['Takma adlar','Lykandros, Nikolaos'],['Tecrübe','48.000 XP'],['Oyuncu','Hüsü (föydeki ad)']];
+const YEARS=['Kaçış; değirmen, tuzla, balıkçılık; tayfa, korsan, First Mate.','Northwind Ltd.: ağır süvari, Polemos Spanos\'u kurtarır, yüzbaşı olur.','Shiniel: Enforcer, sonra polis şefi; Sophia Pateride ile gizli ilişki. Ikaros gelince bir gecede kaçar.','Redwill Ltd.: yazman, Quartermaster, Head Porter; Hermione Dixum\'u zindandan kaçırır.','Silverfield\'de Baş Askeri Danışman; Caredyn ordusunu tuzağa düşürür.','Solsemoth: Bozkurtlar Ltd.\'de Master at Arms, sonra Second; yeraltının başına geçer.','Kaptan Nereus\'un gemisiyle 4 ay; Tethys. Oyun tarihi 1102, Keraunion sonu.'];
+const CONNS=[["Lykometes", "Bozkurtlar Ltd. · kurucu ve lider · kardeş gibi", "Solsemoth, Neolantin", "Bozkurtlar'ın kuruluşunda ve yeraltının ele geçirilmesinde sırt sırta. İyilik: karaborsa teçhizat ya da Rust Monster malzemesi.", "Helpful"], ["Theodore \"Red\" Kerdos", "Redwill Ltd. · komutan · akıl hocası", "Batı Altrisos", "Deniz ablukasında ikmal hatlarını baştan kurdu. İyilik: Redwill gemisinde sorusuz geçiş.", "Friendly"], ["Polemos Spanos", "Northwind Ltd. · topraksız soylu · yeminle bağlı", "Orta Meletis", "Öncü hücumla hayatını kurtardı. İyilik: Meletis'te soylu koruma fermanı.", "Friendly"], ["Vasili", "Şerifin adamı · maceracı, muhafız · muhbir", "Peristeri, Thetis Adası", "", "Helpful"], ["Tiseas", "Bağımsız · triton denizci, kolcu · muhbir", "Peristeri, Thetis Adası", "", "Helpful"], ["Antonios Ionis", "Karsash Rito · tahsildar (?)", "Kethapos Adası", "Orion'un ona 20K borcu var.", "Unfriendly"], ["Evangelia Anastelli", "Clan Maera · şerif, kolcu", "Rouvas, Tethis Adası", "Rouvas'taki ana bağlantısı.", "Friendly"], ["Frederick Fishbone", "Constellations · yaşlı kaptan · yoldaş", "Orion'la birlikte", "Orion'u Constellations ile tanıştırdı.", "Helpful"], ["Xene (adı belirsiz)", "Suç patronu · karışık", "Peristeri, Thetis Adası", "Birlikte iş yapıyorlar; Orion'a kazık atıyor olabilir.", "Unknown"], ["Tarık", "Bozkurtlar · Quartermaster", "Solsemoth", "Karaborsa erzak ağını birlikte kurdular.", "Friendly"], ["Grok \"Katır\"", "Bozkurtlar · Head Porter", "Solsemoth", "Kaçan Rust Monster'ın onu ezmesini Orion engelledi.", "Helpful"], ["Iliana", "Bozkurtlar · Armorer", "Solsemoth", "Kampın silah standardını birlikte belirlediler.", "Friendly"], ["Silas", "Bozkurtlar · Master Thief", "Gezici", "Orion dikkat dağıtırken rakip kampın kasasını boşalttı.", "Unknown"], ["Kosta", "Bozkurtlar · Man-Haggler", "Solsemoth", "Asil esirin fidye payı yüzünden kavga ettiler.", "Unfriendly"], ["Dr. Vangelis", "Bozkurtlar · Interrogator / Barber", "Solsemoth", "Konuşturduğu esir Orion'u pusudan kurtardı.", "Helpful"], ["Mama Eleni", "Redwill · Chief Cook · anne figürü", "Batı Altrisos filosu", "Ablukada mutfağına baharat ve taze et ayarladı.", "Friendly"], ["Dorian", "Redwill · Chief Forager", "Ateor, Altrisos", "Gemi karaya oturunca birliği haftalarca birlikte ayakta tuttular.", "Helpful"], ["Kaelen", "Redwill · Huntsman", "Gezici, Altrisos", "İkmal kervanının önünde pusuları temizlerdi.", "Friendly"], ["Bran", "Redwill · Kenneler · borçlu", "Batı Altrisos", "Kıtlıkta köpekleri itlaftan kurtardı.", "Helpful"], ["Kaptan Rhyon", "Redwill · Master of the Watch", "Ateor, Altrisos", "Korsan saldırısında savunma ve erzak hattını paylaştılar.", "Indifferent"], ["Orestes", "Northwind · Quartermaster / Porter", "Orta Meletis", "Ani hücum emirlerine lojistik yetiştirdi.", "Indifferent"], ["Balthazar", "Northwind · Armorer · kadim dost", "Orta Meletis", "Spanos hücumundan sonra zırhını sabaha kadar onardı.", "Friendly"], ["Lysandra", "Northwind · Head Groom", "Orta Meletis", "Orion'un destrier'ını eğitti.", "Helpful"], ["Aristides", "Northwind · Witness (scribe/herald)", "Meletis sarayları", "Kahramanlığını aristokrasiye kayda geçirdi.", "Indifferent"], ["Dr. Feza", "Northwind · Chief Surgeon", "Orta Meletis", "Kaburgasındaki mızrak parçasını çıkardı.", "Friendly"], ["Usta Elias", "Değirmen sahibi", "Asparta, Krimnos", "Değirmeni eşkıyalara karşı tek başına savundu.", "Friendly"], ["Koca Yorgi", "Tuzla işçisi", "Lebos, Krimnos", "Kırbaçlanmasın diye gözetmenleri dövdü.", "Helpful"], ["Kaptan \"Kansız\" Silas", "Korsan kaptanı", "Elphizo–Siren Denizi", "First Mate iken isyanı bastırıp hayatını kurtardı.", "Indifferent"], ["Sophia Pateride", "Shiniel Baronluğu · Baron'un kızı · eski aşk", "Shiniel, Altrisos", "6 aylık gizli ilişki, vedasız kayboluş. Gerçek adını bilir.", "Unknown"], ["Müfettiş Varon", "Shiniel polisi", "Shiniel, Altrisos", "Çete operasyonlarında sağ kolu.", "Helpful"], ["Tüccar Balthazar", "Kaçakçı tüccar", "Altrisos", "Hermione operasyonunun rüşvet ve gemisi.", "Helpful"], ["Hermione Dixum", "Dixum soylusu · borçlu, minnettar", "Güney Meletis", "Orion onu Arşidüklük zindanından kaçırdı.", "Helpful"], ["Lord Aldous", "Silverfield Lordu · eski işveren", "Silverfield, Natumbria", "Caredyn ordusu tuzağa düşürüldü.", "Indifferent"], ["Ferro", "Solsemoth yeraltı · mafya", "Solsemoth", "Çete savaşlarında sadık ve korkmuş sağ kolu.", "Helpful"], ["Kaptan Nereus", "Gemi kaptanı", "Dakra Adaları–Siren Denizi", "Orion'u 4 ay saklayıp Tethys'e getirdi.", "Indifferent"]];
+const FLAGS=[
+ ['Can 75 → 86','PDF 75 diyor (Warlord 9). 9 Aralık teyidi Blood Hunter 1 ile 86. Sayfa 86 kullanıyor.'],
+ ['Exploit zarı sayısı','Kullanıcı düzeltmesi 5d8 (7 Aralık). Ama kasadaki Warlord notunun tablosu 9. seviyede 3 zar d6 gösteriyor; Orion başka bir LaserLlama sürümü ve Advanced Tactics ile oynuyor. Sayfa 5d8 kullanıyor.'],
+ ['Longbow isabeti','PDF isabet hücresinde "1" yazıyor; Aralık kaydı +5 (DEX +1, PB +4). Sayfa +5 kullanıyor.'],
+ ['Uyum yuvaları','Resmî metinlere göre Molten Bronze Skin, Watchful Helm, Cloak of Protection ve Periapt of Wound Closure\'ın dördü de uyum istiyor; sınır 3. PDF\'de 2 yuva dolu. Hangi üçünün takılı olduğunu söylemen gerek; AC ve kurtarma hesabı dördünü de takılı sayıyor.'],
+ ['Arcana +2 → +6','PDF yetkinlik göstermiyor; Blood Hunter Occult Lore seçimi Arcana yaptı.'],
+ ['Föydeki ad','PDF\'de karakter adı "Lynkandros (Orion)"; notların hepsinde "Lykandros". Yazım hatası gibi.'],
+ ['Piety (çözüldü)','Kullanıcı teyidi 17 Aralık: Heliod 3, Thassa 3, Mogis 1. PDF yalnızca Heliod 3 gösteriyordu.'],
+ ['Para','PP −2000 ve toplam −19.383 gp. Borcu para hücresine eksi olarak yazmak gibi duruyor; gerçek cüzdan SP 5920 ve GP 25 olabilir.'],
+ ['Gizlilik (çözüldü)','Molten Bronze Skin\'in resmî metni Stealth dezavantajını kaldırıyor.'],
+ ['Martial silahlar','Alternate Blood Hunter multiclass\'ı simple ve martial silah, light ve medium armor, kalkan ve Alchemist\'s Supplies yetkinliği veriyor. PDF\'deki tek tek silah listesi bundan önceki.'],
+ ['Honor Duel derecesi','PDF\'de 2. derece; LaserLlama Exploit Compendium\'da 1. derece. Sayfa Compendium\'u kullanıyor.'],
+ ['Bilinen exploit sayısı (çözüldü)','Compendium verisiyle önkoşul ve 3. derece sınırına göre 52 exploit; nottaki 52 ile aynı.'],
+ ['Eski canlı föy','Kullanıcı kararı 17 Aralık: bu sayfa kullanılacak. Eski ChatGPT föyündeki (orion-argyros.widehatch3.chatgpt.site) Not Defteri kayıtları buraya taşınmadı.'],
+ ['Açıklama kaynakları','İngilizce metinler: LaserLlama Exploit Compendium ve Warlord, Alternate Blood Hunter, Compendium of Feats JSON\'ları (2nd brain Arşiv\'deki dnd homebrew.zip) ile 5etools 2014 verisi (DMG, XGE, MOT, CM, TCE, VRGR).']];
+
+// ---------- state ----------
+const D={hp:86,temp:0,ex:0,iw:0,rc:0,hd8:0,hd12:0,horn:4,helm:1,ds:[0,0],conds:[],perRest:[],log:[],my:[],coins:{CP:0,SP:5920,EP:0,GP:25,PP:-2000},piety:{Heliod:3,Thassa:3,Mogis:1},loadouts:JSON.parse(JSON.stringify(LOADOUTS)),lo:'Solo dövüş',v:1};
+let S=JSON.parse(JSON.stringify(D)),hist=[];
+const KEY='orion-sheet-v1';
+try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j)S=Object.assign(JSON.parse(JSON.stringify(D)),j)}catch(e){}
+let db=null,docRef=null,saveT=null,remoteReady=false;
+const $=i=>document.getElementById(i);
+function push(){hist.push(JSON.stringify(S));if(hist.length>30)hist.shift()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(docRef&&remoteReady){clearTimeout(saveT);saveT=setTimeout(()=>{docRef.set(JSON.parse(JSON.stringify(S))).then(()=>$('sync').textContent='Hesaba kaydedildi.').catch(()=>$('sync').textContent='Hesaba kaydedilemedi; bu tarayıcıda duruyor.')},700)}}
+function ch(fn){push();fn();save();render()}
+
+// ---------- dice ----------
+function roll(expr,label,opts={}){
+ const m=String(expr).replace(/\s/g,'').match(/^(\d*)d(\d+)([+-]\d+)?$/i);
+ if(!m)return null;
+ const n=+(m[1]||1),f=+m[2],b=+(m[3]||0);let rs=[];
+ for(let i=0;i<n;i++)rs.push(1+Math.floor(Math.random()*f));
+ let tot=rs.reduce((a,c)=>a+c,0)+b,txt=`${n}d${f}${b?sg(b):''}: [${rs.join(', ')}]`;
+ if(opts.mag&&f===20&&rs[0]<=7){tot+=8-rs[0];txt+=' · Natural Magnetism → 8'}
+ show(label,tot,txt);return tot}
+function show(label,tot,txt){
+ const t=new Date(),hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+ S.log.unshift({l:label,t:tot,x:txt,h:hh});S.log=S.log.slice(0,40);save();
+ const r=$('roll');r.innerHTML=`<span>${esc(label)}</span><b>${tot}</b><span class="small" style="color:#cbbfb2">${esc(txt)}</span>`;r.style.display='block';
+ clearTimeout(r._t);r._t=setTimeout(()=>r.style.display='none',5000);renderLog();try{window.__onRoll&&window.__onRoll(label,tot,txt)}catch(e){}}
+const M={adv:false,dis:false,ex:false};let lastCrit=false;
+function setMode(){[['mAdv','adv'],['mDis','dis'],['mEx','ex']].forEach(([i,k])=>{const b=$(i);b.classList.toggle('on',M[k]);b.setAttribute('aria-pressed',M[k])})}
+function d20(bonus,label,o={}){
+ const a=1+Math.floor(Math.random()*20),b=1+Math.floor(Math.random()*20);
+ let pick=a,txt;
+ if(M.adv&&!M.dis){pick=Math.max(a,b);txt=`avantaj [${a}, ${b}]`}
+ else if(M.dis&&!M.adv){pick=Math.min(a,b);txt=`dezavantaj [${a}, ${b}]`}
+ else txt=`d20 [${a}]`;
+ let die=pick,extra='';
+ if(o.mag&&die<=7){extra+=` · Natural Magnetism ${die}→8`;die=8}
+ let tot=die+bonus;txt+=` ${sg(bonus)}`;
+ if(M.ex){if(S.ex<5){const e=1+Math.floor(Math.random()*8);push();S.ex++;tot+=e;extra+=` · exploit zarı +${e}`}else extra+=' · exploit zarı kalmadı'}
+ if(pick===20)extra+=' · DOĞAL 20';if(pick===1)extra+=' · doğal 1';
+ lastCrit=!!o.atk&&pick===20;
+ M.adv=M.dis=M.ex=false;setMode();
+ show(label,tot,txt+extra);save();render();return tot}
+
+// ---------- render ----------
+function pips(id,max,used,key,lbl){
+ $(id).innerHTML=Array.from({length:max},(_,i)=>`<button class="pip${i<used?' used':''}" data-pip="${key}" data-i="${i}" aria-label="${lbl} ${i+1}${i<used?' harcandı':''}">${lbl==='d8'||lbl==='d12'?lbl:i+1}</button>`).join('')}
+function render(){
+ const max=86;
+ $('hpNow').textContent=S.hp;$('hpMax').textContent=max;$('hpTemp').textContent=S.temp?`+${S.temp} geçici`:'';
+ const tot=Math.max(max,S.hp+S.temp);$('hpBar').style.width=(S.hp/tot*100)+'%';$('tpBar').style.width=(S.temp/tot*100)+'%';
+ const focus=S.conds.includes('Konsantrasyon (Heroic Focus)');$('acV').textContent=focus?22:20;
+ $('exV').textContent=5-S.ex;
+ pips('pipEx',5,S.ex,'ex','d8');pips('pipIw',5,S.iw,'iw','Inspiring Word');pips('pipRc',1,S.rc,'rc','Rallying Cry');
+ $('pipHd').innerHTML=Array.from({length:9},(_,i)=>`<button class="pip${i<S.hd8?' used':''}" data-pip="hd8" data-i="${i}" aria-label="d8 Hit Die ${i+1}">d8</button>`).join('')+`<button class="pip${S.hd12?' used':''}" data-pip="hd12" data-i="0" aria-label="d12 Hit Die">d12</button>`;
+ pips('pipHorn',4,4-S.horn,'horn','Boru');pips('pipHelm',1,1-S.helm,'helm','Kask');
+ $('conds').innerHTML=CONDS.map(c=>`<button class="chip${S.conds.includes(c)?' on':''}" data-cond="${esc(c)}" aria-pressed="${S.conds.includes(c)}">${esc(c)}</button>`).join('');
+ $('dsS').innerHTML=[0,1,2].map(i=>`<button class="chip${S.ds[0]>i?' on':''}" data-ds="0" data-i="${i}" aria-label="Başarı ${i+1}">✓</button>`).join('');
+ $('dsF').innerHTML=[0,1,2].map(i=>`<button class="chip${S.ds[1]>i?' on':''}" data-ds="1" data-i="${i}" aria-label="Başarısız ${i+1}" style="${S.ds[1]>i?'background:var(--bad);border-color:var(--bad)':''}">✕</button>`).join('');
+ $('undoB').disabled=!hist.length;
+ $('piety').innerHTML=Object.entries(S.piety).map(([g,v])=>`<div class="res" style="padding:4px 0"><span><b>${esc(g)}</b></span><span class="row"><button class="rb" data-pie="${esc(g)}" data-d="-1" aria-label="${esc(g)} azalt">−</button><b style="min-width:2ch;text-align:center;font:700 24px Cinzel,serif">${v}</b><button class="rb" data-pie="${esc(g)}" data-d="1" aria-label="${esc(g)} artır">+</button></span></div>`).join('');
+ renderActive();renderEx();renderMine();renderLog();
+ document.querySelectorAll('#coins input').forEach(i=>{if(document.activeElement!==i)i.value=S.coins[i.dataset.c]});
+}
+function renderLog(){$('log').innerHTML=S.log.length?S.log.map(l=>`<div><b>${esc(l.t)}</b> · ${esc(l.l)} <span class="mute">${esc(l.x)} · ${esc(l.h)}</span></div>`).join(''):'<div class="mute">Henüz zar atılmadı.</div>'}
+function renderMine(){$('myItems').innerHTML=S.my.length?S.my.map((m,i)=>`<div class="res"><span>${esc(m)}</span><button class="rb" data-rm="${i}" aria-label="${esc(m)} sil">Sil</button></div>`).join(''):'<div class="mute small">Henüz yok.</div>'}
+
+// static parts
+$('atks').innerHTML=ATKS.map((a,i)=>`<div class="atk"><div><b>${esc(a.n)}</b><div class="mute small">${esc(a.t)}</div></div><div class="row"><button class="rb btn-terra" data-atk="${i}">${sg(a.hit)} isabet</button><button class="rb" data-dmg="${i}">${a.dmg}</button></div></div>`).join('');
+$('abil').innerHTML=Object.keys(AB).map(k=>{const m=mod(AB[k]),sv=m+1+(SAVEPROF[k]?PB:0);return `<div class="ab"><div class="small">${TR[k]}</div><div class="m">${sg(m)}</div><div class="mute small">${AB[k]}</div><button data-chk="${k}">Atış ${sg(m)}</button><button data-sv="${k}">Kurtarma ${sg(sv)}${SAVEPROF[k]?' ●':''}</button></div>`}).join('');
+const skB=s=>mod(AB[s[1]])+s[2]*PB;
+$('skills').innerHTML=SKILLS.map((s,i)=>`<tr><td>${s[2]?'<b>':''}${s[0]}${s[2]?'</b>':''} <span class="mute small">${s[1]}${s[2]===2?' · uzmanlık':s[2]?' · yetkin':''}${s[3]?' · '+esc(s[3]):''}</span></td><td class="num">${sg(skB(s))}</td><td><button class="rb" data-sk="${i}" aria-label="${s[0]} at">At</button></td></tr>`).join('');
+const paras=a=>a.map(p=>`<p lang="en" style="margin:6px 0">${esc(p)}</p>`).join('');
+$('feats').innerHTML=FEATS.map(f=>`<div class="card"><h3>${esc(f[0])}</h3><div class="mute small">${esc(f[1])}</div>${paras(f[2])}${f[3]?`<div class="flag small">Masa notu: ${esc(f[3])}</div>`:''}</div>`).join('');
+$('items').innerHTML=ITEMS.map(f=>`<div class="ex"><b>${esc(f[0])}</b> <span class="mute small">${esc(f[1])}</span>${paras(f[2])}</div>`).join('');
+$('gear').innerHTML=GEAR.map(g=>`<li>${esc(g)}</li>`).join('');
+$('coins').innerHTML=['CP','SP','EP','GP','PP'].map(c=>`<label class="small">${c}<input id="coin${c}" data-c="${c}" type="number" inputmode="numeric" style="width:100%"></label>`).join('');
+$('ident').innerHTML=IDENT.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
+$('years').innerHTML=YEARS.map(y=>`<li style="margin-bottom:6px">${esc(y)}</li>`).join('');
+$('flags').innerHTML=FLAGS.map(f=>`<div class="flag"><b>${esc(f[0])}</b><div>${esc(f[1])}</div></div>`).join('');
+function renderConns(){const q=($('cQ').value||'').toLowerCase();
+ $('conns').innerHTML=CONNS.filter(c=>c.join(' ').toLowerCase().includes(q)).map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td><span class="tut ${esc(c[4])}">${esc(c[4])}</span></td></tr>`).join('')}
+renderConns();$('cQ').addEventListener('input',renderConns);
+
+// exploits
+function meets(p){if(!p)return true;
+ const pr=[...p.matchAll(/proficiency in ([A-Za-z' ]+)/g)].map(x=>x[1].trim());
+ if(pr.some(x=>!PROFS.includes(x)))return false;
+ const m=p.match(/((?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma)(?: or (?:Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma))?) (\d+) or higher/);
+ if(m){const map={Strength:'STR',Dexterity:'DEX',Constitution:'CON',Intelligence:'INT',Wisdom:'WIS',Charisma:'CHA'};return m[1].split(' or ').some(a=>AB[map[a]]>=+m[2])}
+ return true}
+EXPLOITS.forEach(e=>{e.ok=meets(e.p)&&e.d<=3;e.rest=/once per (short or long|long) rest/.test(e.t)});
+$('exCount').textContent=`Bilinen: ${EXPLOITS.filter(e=>e.ok).length} / katalog ${EXPLOITS.length}.`;
+function kind(e){const t=e.t.replace(/\n/g,' ');
+ if(/use your reaction|use a reaction|you can use your reaction/i.test(t))return 'Reaksiyon';
+ if(/As part of your Attack action|When you take the Attack action/i.test(t))return 'Order (saldırı yerine)';
+ if(/^(As a bonus action|You can use this Exploit[^.]*\. As a bonus action)/i.test(t))return 'Bonus action';
+ if(/^(When you hit|If you hit|As part of a weapon attack|When you make a melee|When you make a melee weapon attack and miss|You can use this Exploit[^.]*\. When you hit)/i.test(t))return 'Saldırıda';
+ if(/saving throw, you can expend/i.test(t))return 'Kurtarma atışında';
+ if(/spend (1 hour|10 minutes|1 minute)|ability check|in place of/i.test(t))return 'Keşif ve sosyal';
+ if(/As an action/i.test(t))return 'Action';
+ return 'Diğer'}
+const KORDER=['Saldırıda','Order (saldırı yerine)','Bonus action','Reaksiyon','Kurtarma atışında','Action','Keşif ve sosyal','Diğer'];
+function renderActive(){
+ const op=new Set([...document.querySelectorAll('#active details[open]')].map(d=>d.dataset.n));
+ const sel=$('loSel');sel.innerHTML=Object.keys(S.loadouts).map(n=>`<option${n===S.lo?' selected':''}>${esc(n)}</option>`).join('');
+ const L=lo().map(n=>EXPLOITS.find(e=>e.n===n)).filter(Boolean);
+ const g={};L.forEach(e=>{(g[kind(e)]=g[kind(e)]||[]).push(e)});
+ $('active').innerHTML=L.length?KORDER.filter(k=>g[k]).map(k=>`<div style="margin-top:8px"><div class="mute small">${k}</div>${g[k].map(e=>{const used=e.rest&&S.perRest.includes(e.n);return `<details class="ex" style="padding:4px 0" data-n="${esc(e.n)}"${op.has(e.n)?' open':''}><summary><b>${esc(e.n)}</b><span class="mute small">${e.d?e.d+'. derece':'Cantrip'} · ${e.c==='0'?'zar yok':esc(e.c)+' zar'}${e.rest?(used?' · kullanıldı':' · dinlenmede 1'):''}</span>${e.c!=='0'&&!used?`<button class="rb btn-terra" data-use="${esc(e.n)}" style="margin-left:auto">Kullan</button>`:''}</summary>${e.t.split('\n').map(p=>`<p lang="en" class="small" style="margin:4px 0">${esc(p)}</p>`).join('')}</details>`}).join('')}</div>`).join(''):'<p class="mute">Bu loadout boş.</p>';
+ $('loChips').innerHTML=Object.keys(S.loadouts).map(n=>`<button class="chip${n===S.lo?' on':''}" data-lo="${esc(n)}" aria-pressed="${n===S.lo}">${esc(n)} · ${S.loadouts[n].length}</button>`).join('');
+ const dice=L.filter(e=>e.c!=='0').length;$('loInfo').textContent=`Aktif: ${S.lo}, ${L.length} exploit`;
+}
+function renderEx(){
+ const q=($('exQ').value||'').toLowerCase(),f=$('exF').value;
+ const L=EXPLOITS.filter(e=>(f==='all'||(f==='star'?lo().includes(e.n):e.ok))&&(e.n+' '+e.t).toLowerCase().includes(q));
+ const open=new Set([...document.querySelectorAll('#exList details[open]')].map(d=>d.dataset.n));
+ $('exList').innerHTML=L.map(e=>{const used=S.perRest.includes(e.n);return `<details class="ex${e.ok?'':' lock'}" data-n="${esc(e.n)}"${open.has(e.n)?' open':''}><summary><span class="deg">${e.d?e.d+'. derece':'Cantrip'}</span><b>${esc(e.n)}</b>${lo().includes(e.n)?'<span class="star">★</span>':''}<span class="mute small">${e.c==='0'?'Zar yok':'Bedel: '+esc(e.c)+' zar'}${e.rest?' · dinlenme başına 1':''}${used?' · kullanıldı':''}</span></summary>
+ ${e.p?`<div class="small mute">Önkoşul: ${esc(e.p)}${meets(e.p)?'':' · karşılanmıyor'}${e.d>3?' · Warlord 13+':''}</div>`:e.d>3?'<div class="small mute">Daha yüksek Warlord seviyesi gerekir</div>':''}
+ ${e.t.split('\n').map(p=>`<p lang="en" style="margin:6px 0">${esc(p)}</p>`).join('')}<div class="mute small">${esc(e.src||'')}</div>${e.ok?`<div class="row">${e.c!=='0'?`<button class="rb btn-terra" data-use="${esc(e.n)}">Kullan (zar harca ve at)</button>`:''}<button class="rb" data-tog="${esc(e.n)}">${lo().includes(e.n)?'Loadout\'tan çıkar':'Loadout\'a ekle'}</button>${e.rest?`<button class="rb" data-rest="${esc(e.n)}">${used?'Kullanılmadı yap':'Dinlenme hakkını işaretle'}</button>`:''}</div>`:''}</details>`}).join('')||'<p class="mute">Eşleşen exploit yok.</p>'}
+$('exQ').addEventListener('input',renderEx);$('loSel').addEventListener('change',e=>ch(()=>{S.lo=e.target.value}));$('exF').addEventListener('change',renderEx);
+
+// events
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(b.closest('summary'))e.preventDefault();
+ const amt=Math.max(0,parseInt($('hpAmt').value)||0);
+ if(d.act==='dmg'&&amt)ch(()=>{let a=amt;const t=Math.min(S.temp,a);S.temp-=t;a-=t;S.hp=Math.max(0,S.hp-a);$('hpAmt').value='';if(S.conds.includes('Konsantrasyon (Heroic Focus)'))show('Konsantrasyon kurtarması gerek','DC '+Math.max(10,Math.floor(amt/2)),'CON kurtarması +5')});
+ else if(d.act==='heal'&&amt)ch(()=>{S.hp=Math.min(86,S.hp+amt);if(S.hp>0)S.ds=[0,0];$('hpAmt').value=''});
+ else if(d.act==='temp'&&amt)ch(()=>{S.temp=Math.max(S.temp,amt);$('hpAmt').value=''});
+ else if(d.act==='short')ch(()=>{S.ex=0;S.iw=0;S.rc=0;S.perRest=[];show('Kısa dinlenme','✓','Exploit zarları, Inspiring Word, Rallying Cry yenilendi')});
+ else if(d.act==='long')ch(()=>{const spent=S.hd8+S.hd12;let back=5;S.hp=86;S.temp=0;S.ex=0;S.iw=0;S.rc=0;S.perRest=[];S.ds=[0,0];S.helm=1;
+   if(S.hd12&&back){S.hd12=0;back--}S.hd8=Math.max(0,S.hd8-back);
+   const r=1+Math.floor(Math.random()*4);S.horn=Math.min(4,S.horn+r);
+   S.conds=S.conds.filter(c=>!/Konsantrasyon|Yorgunluk 1/.test(c)).map(c=>c==='Yorgunluk 2'?'Yorgunluk 1':c);
+   show('Uzun dinlenme','✓',`Can dolu, ${Math.min(spent,5)} Hit Die geri geldi, boruya ${r} yük`)});
+ else if(d.act==='undo'&&hist.length){S=JSON.parse(hist.pop());save();render()}
+ else if(d.act==='hd8'||d.act==='hd12'){const f=d.act==='hd8'?8:12;if(f===8&&S.hd8>=9||f===12&&S.hd12)return;
+   ch(()=>{if(f===8)S.hd8++;else S.hd12=1;const r=1+Math.floor(Math.random()*f),h=(r+4)*2;S.hp=Math.min(86,S.hp+h);show(`Hit Die d${f} (Periapt ×2)`,h,`(${r} + 4) × 2`)})}
+ else if(d.act==='death'){const r=1+Math.floor(Math.random()*20);ch(()=>{if(r===20){S.hp=1;S.ds=[0,0]}else if(r===1)S.ds[1]=Math.min(3,S.ds[1]+2);else if(r>=10)S.ds[0]=Math.min(3,S.ds[0]+1);else S.ds[1]=Math.min(3,S.ds[1]+1)});show('Ölüm atışı',r,r===20?'Doğal 20: 1 canla kalkar':r===1?'Doğal 1: iki başarısızlık':r>=10?'Başarı':'Başarısız')}
+ else if(d.act==='free'){roll($('freeDice').value,'Serbest atış')||show('Geçersiz ifade','?','Örnek: 2d6+3')}
+ else if(d.act==='addItem'){const v=$('newItem').value.trim();if(v)ch(()=>{S.my.push(v);$('newItem').value=''})}
+ else if(d.rm!=null)ch(()=>S.my.splice(+d.rm,1));
+ else if(d.pip){const k=d.pip,i=+d.i;ch(()=>{
+   if(k==='horn'){let u=4-S.horn;u=u>i?i:i+1;S.horn=4-u}
+   else if(k==='helm')S.helm=S.helm?0:1;
+   else if(k==='hd12')S.hd12=S.hd12?0:1;
+   else S[k]=(S[k]>i)?i:i+1})}
+ else if(d.cond)ch(()=>{S.conds=S.conds.includes(d.cond)?S.conds.filter(c=>c!==d.cond):[...S.conds,d.cond]});
+ else if(d.ds!=null)ch(()=>{const k=+d.ds,i=+d.i;S.ds[k]=S.ds[k]>i?i:i+1});
+ else if(d.roll)roll(d.roll,d.label);
+ else if(d.atk!=null){const a=ATKS[+d.atk];d20(a.hit,a.n+' · isabet',{atk:1})}
+ else if(d.dmg!=null){const a=ATKS[+d.dmg];if(lastCrit){lastCrit=false;roll(a.dmg.replace(/^(\d+)d/,(m,n)=>2*n+'d'),a.n+' · KRİTİK hasar')}else roll(a.dmg,a.n+' · hasar')}
+ else if(d.chk)d20(mod(AB[d.chk]),TR[d.chk]+' atışı');
+ else if(d.sv){const k=d.sv;d20(mod(AB[k])+1+(SAVEPROF[k]?PB:0),TR[k]+' kurtarması')}
+ else if(d.sk!=null){const s=SKILLS[+d.sk];d20(skB(s),s[0],{mag:s[0]==='Persuasion'})}
+ else if(d.use){if(S.ex>=5){show('Exploit zarı kalmadı','0','Dinlenme gerek');return}ch(()=>{S.ex++;const ex=EXPLOITS.find(x=>x.n===d.use);if(ex&&ex.rest&&!S.perRest.includes(ex.n))S.perRest.push(ex.n)});roll('1d8',d.use+' · exploit zarı')}
+ else if(d.pie)ch(()=>{S.piety[d.pie]=Math.max(0,(S.piety[d.pie]||0)+(+d.d))});
+ else if(d.mode){M[d.mode]=!M[d.mode];if(d.mode==='adv'&&M.adv)M.dis=false;if(d.mode==='dis'&&M.dis)M.adv=false;setMode()}
+ else if(d.iw){if(S.iw>=5){show('Inspiring Word kalmadı','0','Kısa dinlenme gerek');return}ch(()=>S.iw++);roll('1d'+d.iw+'+4','Inspiring Word · iyileştirme')}
+ else if(d.act==='rc'){if(S.rc>=1){show('Rallying Cry kullanıldı','0','Kısa dinlenme gerek');return}ch(()=>S.rc=1);show('Rallying Cry','+4','Hedef kurtarmayı tekrar atar ve +4 ekler')}
+ else if(d.tog)ch(()=>{const a=S.loadouts[S.lo]||(S.loadouts[S.lo]=[]);const i=a.indexOf(d.tog);if(i>=0)a.splice(i,1);else a.push(d.tog)});
+ else if(d.lo!=null)ch(()=>{S.lo=d.lo});
+ else if(d.act==='loNew'||d.act==='loCopy'){const n=$('loName').value.trim();if(!n||S.loadouts[n]){show(n?'Bu ad zaten var':'Önce bir ad yaz','!','Loadout');return}ch(()=>{S.loadouts[n]=d.act==='loCopy'?[...lo()]:[];S.lo=n;$('loName').value=''})}
+ else if(d.act==='loDel'){if(Object.keys(S.loadouts).length<2)return;ch(()=>{delete S.loadouts[S.lo];S.lo=Object.keys(S.loadouts)[0]})}
+ else if(d.act==='loReset')ch(()=>{Object.assign(S.loadouts,JSON.parse(JSON.stringify(LOADOUTS)))});
+ else if(d.rest)ch(()=>{S.perRest=S.perRest.includes(d.rest)?S.perRest.filter(x=>x!==d.rest):[...S.perRest,d.rest]});
+});
+document.addEventListener('change',e=>{const c=e.target.dataset.c;if(c)ch(()=>{S.coins[c]=parseInt(e.target.value)||0})});
+$('hpAmt').addEventListener('keydown',e=>{if(e.key==='Enter')document.querySelector('[data-act=dmg]').click()});
+
+// routing
+const VIEWS=['masa','beceriler','exploitler','ozellikler','envanter','karakter','baglantilar','kaynaklar'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'masa';
+ document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',route);route();
+render();
+
+addEventListener('claude:export',e=>e.detail.setRows('#exList',EXPLOITS.map(x=>({Exploit:x.n,Derece:x.d,Bedel:x.c,Önkoşul:x.p,Biliniyor:x.ok?'evet':'hayır',Metin:x.t}))));
+
+
+}
+</script>
+<script type="module">
+import OBR from "./obr-sdk.js";
+const CH='com.orion-argyros-sheet/roll';
+OBR.onReady(()=>{
+ window.__onRoll=(l,t,x)=>{OBR.broadcast.sendMessage(CH,{msg:`Orion · ${l}: ${t}  (${x})`},{destination:'ALL'}).catch(()=>{})};
+ OBR.broadcast.onMessage(CH,e=>{const m=String(e.data&&e.data.msg||'').slice(0,200);if(m)OBR.notification.show(m)});
+ const f=document.getElementById('sync');if(f)f.textContent='Owlbear odasına bağlı.';
+});
+</script>
+</body>
+</html>
